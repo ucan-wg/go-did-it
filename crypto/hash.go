@@ -66,7 +66,15 @@ func (h Hash) String() string {
 	if h > maxStdHash && h < maxHash {
 		return hashNames[h-maxStdHash-1]
 	}
-	panic("requested hash #" + strconv.Itoa(int(h)) + " is unavailable")
+	return "unknown hash value " + strconv.FormatUint(uint64(h), 10)
+}
+
+// Available reports whether the given hash function is linked into the binary.
+func (h Hash) Available() bool {
+	if h < maxStdHash {
+		return stdcrypto.Hash(h).Available()
+	}
+	return h > maxStdHash && h < maxHash
 }
 
 // New returns a new hash.Hash calculating the given hash function. New panics
@@ -99,6 +107,7 @@ func (h Hash) ToVarsigHash() varsig.Hash {
 }
 
 // FromVarsigHash converts a varsig.Hash value to the corresponding Hash value.
+// If there is none, the result is an invalid Hash, for which Available returns false.
 func FromVarsigHash(h varsig.Hash) Hash {
 	switch h {
 	case varsig.HashMd4:
@@ -142,7 +151,7 @@ func FromVarsigHash(h varsig.Hash) Hash {
 	case varsig.HashKeccak_512:
 		return KECCAK_512
 	default:
-		panic("varsig " + strconv.Itoa(int(h)) + " is not supported")
+		return maxHash
 	}
 }
 

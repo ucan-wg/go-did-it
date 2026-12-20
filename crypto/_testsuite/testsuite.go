@@ -283,9 +283,9 @@ func TestSuite[PubT crypto.PublicKey, PrivT crypto.PrivateKey](t *testing.T, har
 					vsig := tc.varsig()
 					require.Equal(t, harness.DefaultHash.ToVarsigHash(), vsig.Hash())
 
-					valid = tc.verifier(msg, sigNoParams, crypto.WithVarsig(vsig))
+					valid = tc.verifier(msg, sigNoParams, withVarsig(t, vsig))
 					require.True(t, valid)
-					valid = tc.verifier([]byte("wrong message"), sigNoParams, crypto.WithVarsig(vsig))
+					valid = tc.verifier([]byte("wrong message"), sigNoParams, withVarsig(t, vsig))
 					require.False(t, valid)
 				}
 
@@ -301,9 +301,9 @@ func TestSuite[PubT crypto.PublicKey, PrivT crypto.PrivateKey](t *testing.T, har
 						vsig := tc.varsig()
 						require.Equal(t, harness.DefaultHash.ToVarsigHash(), vsig.Hash())
 
-						valid = tc.verifier(msg, sigDefault, crypto.WithVarsig(vsig))
+						valid = tc.verifier(msg, sigDefault, withVarsig(t, vsig))
 						require.True(t, valid)
-						valid = tc.verifier([]byte("wrong message"), sigDefault, crypto.WithVarsig(vsig))
+						valid = tc.verifier([]byte("wrong message"), sigDefault, withVarsig(t, vsig))
 						require.False(t, valid)
 					}
 				}
@@ -323,10 +323,10 @@ func TestSuite[PubT crypto.PublicKey, PrivT crypto.PrivateKey](t *testing.T, har
 						vsig := tc.varsig(crypto.WithSigningHash(hash))
 						require.Equal(t, hash.ToVarsigHash(), vsig.Hash())
 
-						valid = tc.verifier(msg, sig, crypto.WithVarsig(vsig))
+						valid = tc.verifier(msg, sig, withVarsig(t, vsig))
 						require.True(t, valid)
 
-						valid = tc.verifier([]byte("wrong message"), sig, crypto.WithVarsig(vsig))
+						valid = tc.verifier([]byte("wrong message"), sig, withVarsig(t, vsig))
 						require.False(t, valid)
 					}
 					valid = tc.verifier([]byte("wrong message"), sig)
@@ -621,13 +621,13 @@ func BenchSuite[PubT crypto.PublicKey, PrivT crypto.PrivateKey](b *testing.B, ha
 
 			sig, err := spriv.SignToBytes([]byte("message"))
 			require.NoError(b, err)
-			vsig := svarsig.Varsig()
+			opt := withVarsig(b, svarsig.Varsig())
 
 			b.ResetTimer()
 			b.ReportAllocs()
 
 			for i := 0; i < b.N; i++ {
-				spub.VerifyBytes([]byte("message"), sig, crypto.WithVarsig(vsig))
+				spub.VerifyBytes([]byte("message"), sig, opt)
 			}
 		})
 
@@ -754,6 +754,13 @@ func TestEcdsaLowSSuite[PubT crypto.PublicKey, PrivT crypto.PrivateKey](t *testi
 			require.True(t, spub.VerifyASN1(msg, highSig), "high-S must be accepted without WithEcdsaLowSSig")
 		})
 	}
+}
+
+func withVarsig(tb testing.TB, vsig varsig.Varsig) crypto.SigningOption {
+	tb.Helper()
+	opt, err := crypto.WithVarsig(vsig)
+	require.NoError(tb, err)
+	return opt
 }
 
 func implements[T, I any]() bool {

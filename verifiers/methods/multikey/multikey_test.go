@@ -72,7 +72,9 @@ func TestCachedMethodRevocation(t *testing.T) {
 		require.False(t, ok)
 
 		// WithTime is the only option that can be combined with WithVarsig, in any order.
-		varsig, before := crypto.WithVarsig(priv.Varsig()), crypto.WithTime(deadline.Add(-time.Nanosecond))
+		varsig, err := crypto.WithVarsig(priv.Varsig())
+		require.NoError(t, err)
+		before := crypto.WithTime(deadline.Add(-time.Nanosecond))
 		for _, opts := range [][]crypto.SigningOption{{before}, {varsig, before}, {before, varsig}} {
 			ok, err = method.VerifyBytes(message, sig, opts...)
 			require.NoError(t, err)

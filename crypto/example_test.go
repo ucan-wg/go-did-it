@@ -61,7 +61,9 @@ func Example() {
 	handleErr(err)
 	varsigDecoded, err := varsig.Decode(varsigBytes)
 	handleErr(err)
-	fmt.Println("Signature with varsig is valid:", pubAlice.VerifyBytes(msg, sig, crypto.WithVarsig(varsigDecoded)))
+	withVarsig, err := crypto.WithVarsig(varsigDecoded)
+	handleErr(err)
+	fmt.Println("Signature with varsig is valid:", pubAlice.VerifyBytes(msg, sig, withVarsig))
 
 	// Output:
 	// Keys are equals: true

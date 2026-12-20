@@ -1,10 +1,16 @@
 package crypto
 
 import (
+	"errors"
+	"fmt"
 	"time"
 
 	"github.com/ucan-wg/go-varsig"
 )
+
+// ErrUnsupportedVarsig reports a varsig that is well-formed, but that we can't sign or verify with, for
+// example because its hash is unknown or not linked into the binary.
+var ErrUnsupportedVarsig = errors.New("unsupported varsig")
 
 // SigningOpts contains the resulting signature configuration.
 type SigningOpts struct {
@@ -126,20 +132,30 @@ func WithTime(t time.Time) SigningOption {
 
 // WithVarsig configure the signing or verification parameters from a varsig.
 // If you use WithVarsig, you should NOT use other options, except WithTime.
-func WithVarsig(vsig varsig.Varsig) SigningOption {
+// It returns ErrUnsupportedVarsig if the varsig can't be used to sign or verify.
+func WithVarsig(vsig varsig.Varsig) (SigningOption, error) {
+	hash := FromVarsigHash(vsig.Hash())
+	if !hash.Available() {
+		return nil, fmt.Errorf("%w: hash %s is unknown or not linked into the binary", ErrUnsupportedVarsig, vsig.Hash())
+	}
+
+	var curve, keyLen uint64
+	switch vsig := vsig.(type) {
+	case varsig.EdDSAVarsig:
+		curve = uint64(vsig.Curve())
+	case varsig.ECDSAVarsig:
+		curve = uint64(vsig.Curve())
+	case varsig.RSAVarsig:
+		keyLen = vsig.KeyLength()
+	default:
+		return nil, fmt.Errorf("%w: unknown type %T", ErrUnsupportedVarsig, vsig)
+	}
+
 	return func(opts *SigningOpts) {
 		opts.payloadEncoding = vsig.PayloadEncoding()
-		opts.hash = FromVarsigHash(vsig.Hash())
+		opts.hash = hash
 		opts.algo = vsig.Algorithm()
-		switch vsig := vsig.(type) {
-		case varsig.EdDSAVarsig:
-			opts.curve = uint64(vsig.Curve())
-		case varsig.ECDSAVarsig:
-			opts.curve = uint64(vsig.Curve())
-		case varsig.RSAVarsig:
-			opts.keyLen = vsig.KeyLength()
-		default:
-			panic("unreachable")
-		}
-	}
+		opts.curve = curve
+		opts.keyLen = keyLen
+	}, nil
 }
