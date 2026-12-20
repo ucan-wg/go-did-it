@@ -11,7 +11,7 @@ require (
 	github.com/multiformats/go-multihash v0.2.3
 	github.com/multiformats/go-varint v0.1.0
 	github.com/stretchr/testify v1.10.0
-	github.com/ucan-wg/go-varsig v1.0.0
+	github.com/ucan-wg/go-varsig v1.1.0
 	golang.org/x/crypto v0.52.0
 )
 
