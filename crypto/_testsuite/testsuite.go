@@ -279,6 +279,12 @@ func TestSuite[PubT crypto.PublicKey, PrivT crypto.PrivateKey](t *testing.T, har
 				valid = tc.verifier([]byte("wrong message"), sigNoParams)
 				require.False(t, valid)
 
+				// A hash that isn't linked into the binary must give an error or false, not a panic.
+				ripemd := crypto.WithSigningHash(crypto.RIPEMD160)
+				_, err = tc.signer(msg, ripemd)
+				require.Error(t, err)
+				require.False(t, tc.verifier(msg, sigNoParams, ripemd))
+
 				if tc.varsig != nil {
 					vsig := tc.varsig()
 					require.Equal(t, harness.DefaultHash.ToVarsigHash(), vsig.Hash())
@@ -287,6 +293,13 @@ func TestSuite[PubT crypto.PublicKey, PrivT crypto.PrivateKey](t *testing.T, har
 					require.True(t, valid)
 					valid = tc.verifier([]byte("wrong message"), sigNoParams, withVarsig(t, vsig))
 					require.False(t, valid)
+
+					// Not all key types support Keccak, but a varsig with it must not cause a panic.
+					keccak := withVarsig(t, tc.varsig(crypto.WithSigningHash(crypto.KECCAK_256)))
+					require.False(t, tc.verifier(msg, sigNoParams, keccak))
+					if sig, err := tc.signer(msg, keccak); err == nil {
+						require.True(t, tc.verifier(msg, sig, keccak))
+					}
 				}
 
 				if tc.defaultHash != 0 {

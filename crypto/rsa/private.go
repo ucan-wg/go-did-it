@@ -178,12 +178,13 @@ func (p *PrivateKey) SignToASN1(message []byte, opts ...crypto.SigningOption) ([
 	params := crypto.CollectSigningOptions(opts)
 
 	hashCode := params.HashOrDefault(defaultSigHash(p.k.N.BitLen()))
-	if hashCode == crypto.PREHASHED {
-		return nil, fmt.Errorf("rsa: PREHASHED is not supported")
+	if !supportsHash(hashCode) {
+		return nil, fmt.Errorf("rsa: hash %s is not supported or not linked into the binary", hashCode)
 	}
-	hasher := hashCode.New()
-	hasher.Write(message)
-	hash := hasher.Sum(nil)
+	hash, err := hashCode.Digest(message)
+	if err != nil {
+		return nil, fmt.Errorf("rsa: %w", err)
+	}
 
 	return rsa.SignPKCS1v15(rand.Reader, p.k, stdcrypto.Hash(hashCode), hash)
 }

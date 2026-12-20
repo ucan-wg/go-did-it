@@ -123,9 +123,10 @@ func (p *PrivateKey) Varsig(opts ...crypto.SigningOption) varsig.Varsig {
 func (p *PrivateKey) SignToBytes(message []byte, opts ...crypto.SigningOption) ([]byte, error) {
 	params := crypto.CollectSigningOptions(opts)
 
-	hasher := params.HashOrDefault(crypto.SHA256).New()
-	hasher.Write(message)
-	hash := hasher.Sum(nil)
+	hash, err := params.HashOrDefault(crypto.SHA256).Digest(message)
+	if err != nil {
+		return nil, err
+	}
 
 	r, s, err := ecdsa.Sign(rand.Reader, p.k, hash[:])
 	if err != nil {
@@ -152,9 +153,10 @@ func (p *PrivateKey) SignToBytes(message []byte, opts ...crypto.SigningOption) (
 func (p *PrivateKey) SignToASN1(message []byte, opts ...crypto.SigningOption) ([]byte, error) {
 	params := crypto.CollectSigningOptions(opts)
 
-	hasher := params.HashOrDefault(crypto.SHA256).New()
-	hasher.Write(message)
-	hash := hasher.Sum(nil)
+	hash, err := params.HashOrDefault(crypto.SHA256).Digest(message)
+	if err != nil {
+		return nil, err
+	}
 
 	r, s, err := ecdsa.Sign(rand.Reader, p.k, hash[:])
 	if err != nil {

@@ -2,6 +2,7 @@ package crypto
 
 import (
 	stdcrypto "crypto"
+	"fmt"
 	"hash"
 	"strconv"
 
@@ -90,6 +91,23 @@ func (h Hash) New() hash.Hash {
 		}
 	}
 	panic("requested hash function #" + strconv.Itoa(int(h)) + " is unavailable")
+}
+
+// Digest returns the hash of message. Unlike New, it returns an error rather than panicking when the
+// hash function is not linked into the binary, or is refused at runtime (MD5 and SHA-1 in FIPS 140-only mode).
+func (h Hash) Digest(message []byte) ([]byte, error) {
+	if !h.Available() {
+		if h > 0 && h < maxStdHash {
+			return nil, fmt.Errorf("hash %s is not linked into the binary", h)
+		}
+		return nil, fmt.Errorf("unknown hash value %d", uint(h))
+	}
+	hasher := h.New()
+	// A hash refused at runtime reports it through Write, as Sum would panic.
+	if _, err := hasher.Write(message); err != nil {
+		return nil, err
+	}
+	return hasher.Sum(nil), nil
 }
 
 // ToVarsigHash returns the corresponding varsig.Hash value.
