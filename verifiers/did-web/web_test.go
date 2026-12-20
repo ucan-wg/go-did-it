@@ -1,11 +1,13 @@
 package didweb
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/require"
 
@@ -15,6 +17,8 @@ import (
 	"github.com/ucan-wg/go-did-it/crypto/ed25519"
 	"github.com/ucan-wg/go-did-it/crypto/secp256k1"
 	"github.com/ucan-wg/go-did-it/crypto/x25519"
+	"github.com/ucan-wg/go-did-it/didtest"
+	"github.com/ucan-wg/go-did-it/verifiers/methods"
 	_ "github.com/ucan-wg/go-did-it/verifiers/methods/all"
 )
 
@@ -129,6 +133,59 @@ func TestResolution(t *testing.T) {
 		did.WithKeyPolicy(crypto.NewKeyPolicy(secp256k1.KeyType())),
 	)
 	require.ErrorIs(t, err, crypto.ErrKeyNotAccepted)
+}
+
+func TestRetiredMethodsAndReplacement(t *testing.T) {
+	old, current := didtest.PersonaAlice, didtest.PersonaBob
+	client := &MockHTTPClient{
+		url: "https://example.com/.well-known/did.json",
+		resp: fmt.Sprintf(`{
+			"@context":["https://www.w3.org/ns/did/v1"],
+			"id":"did:web:example.com",
+			"verificationMethod":[{
+				"id":"#old", "controller":"did:web:example.com", "type":"Multikey",
+				"publicKeyMultibase":%q, "revoked":"2024-01-01T00:00:00Z"
+			}],
+			"authentication":["#old", {
+				"id":"#expired", "controller":"did:web:example.com", "type":"Ed25519VerificationKey2020",
+				"publicKeyMultibase":%q, "expires":"2024-01-01T00:00:00Z"
+			}, {
+				"id":"#current", "controller":"did:web:example.com", "type":"Multikey",
+				"publicKeyMultibase":%q
+			}]
+		}`, old.PubKey().ToPublicKeyMultibase(), old.PubKey().ToPublicKeyMultibase(), current.PubKey().ToPublicKeyMultibase()),
+	}
+	d, err := Decode("did:web:example.com")
+	require.NoError(t, err)
+	doc, err := d.Document(did.WithHttpClient(client))
+	require.NoError(t, err)
+	require.Len(t, doc.Authentication(), 3)
+
+	message := []byte("challenge")
+	oldSig, err := old.PrivKey().SignToBytes(message)
+	require.NoError(t, err)
+	valid, _ := did.TryAllVerifyBytes(doc.Authentication(), message, oldSig)
+	require.False(t, valid)
+	for i, expected := range []error{methods.ErrRevoked, methods.ErrExpired} {
+		valid, err = doc.Authentication()[i].VerifyBytes(message, oldSig)
+		require.ErrorIs(t, err, expected)
+		require.False(t, valid)
+	}
+
+	// A signature known to predate the revocation can still be verified.
+	beforeRevocation := crypto.WithTime(time.Date(2023, 12, 31, 0, 0, 0, 0, time.UTC))
+	valid, method := did.TryAllVerifyBytes(doc.Authentication(), message, oldSig, beforeRevocation)
+	require.True(t, valid)
+	require.Equal(t, "#old", method.ID())
+
+	sig, err := current.PrivKey().SignToBytes(message)
+	require.NoError(t, err)
+	valid, method = did.TryAllVerifyBytes(doc.Authentication(), message, sig)
+	require.True(t, valid)
+	require.Equal(t, "#current", method.ID())
+	encoded, err := json.Marshal(doc)
+	require.NoError(t, err)
+	require.JSONEq(t, client.resp, string(encoded))
 }
 
 type MockHTTPClient struct {

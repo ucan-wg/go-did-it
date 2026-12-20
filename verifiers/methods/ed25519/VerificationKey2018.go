@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/mr-tron/base58"
 
@@ -32,6 +33,7 @@ type VerificationKey2018 struct {
 	id         string
 	pubkey     ed25519.PublicKey
 	controller string
+	validity   methods.Validity
 }
 
 func NewVerificationKey2018(id string, pubkey ed25519.PublicKey, controller did.DID) *VerificationKey2018 {
@@ -50,6 +52,7 @@ func NewVerificationKey2018FromJSON(data []byte, kp *crypto.KeyPolicy) (*Verific
 		kp = crypto.DefaultKeyPolicy
 	}
 	aux := struct {
+		methods.Validity
 		ID              string `json:"id"`
 		Type            string `json:"type"`
 		Controller      string `json:"controller"`
@@ -79,16 +82,18 @@ func NewVerificationKey2018FromJSON(data []byte, kp *crypto.KeyPolicy) (*Verific
 	if !ok {
 		return nil, errors.New("publicKeyBase58 is not an Ed25519 key")
 	}
-	return &VerificationKey2018{id: aux.ID, pubkey: pubkey, controller: aux.Controller}, nil
+	return &VerificationKey2018{id: aux.ID, pubkey: pubkey, controller: aux.Controller, validity: aux.Validity}, nil
 }
 
 func (v VerificationKey2018) MarshalJSON() ([]byte, error) {
 	return json.Marshal(struct {
+		methods.Validity
 		ID              string `json:"id"`
 		Type            string `json:"type"`
 		Controller      string `json:"controller"`
 		PublicKeyBase58 string `json:"publicKeyBase58"`
 	}{
+		Validity:        v.validity,
 		ID:              v.ID(),
 		Type:            v.Type(),
 		Controller:      v.Controller(),
@@ -117,10 +122,21 @@ func (v VerificationKey2018) JsonLdContext() string {
 	return JsonLdContext2018
 }
 
+// CheckValidity implements methods.ValidityChecker.
+func (v VerificationKey2018) CheckValidity(at time.Time) error {
+	return v.validity.CheckValidity(at)
+}
+
 func (v VerificationKey2018) VerifyBytes(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := v.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	return v.pubkey.VerifyBytes(data, sig, opts...), nil
 }
 
 func (v VerificationKey2018) VerifyASN1(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := v.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	return v.pubkey.VerifyASN1(data, sig, opts...), nil
 }

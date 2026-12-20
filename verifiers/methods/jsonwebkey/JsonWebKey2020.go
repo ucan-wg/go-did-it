@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/ucan-wg/go-did-it"
 	"github.com/ucan-wg/go-did-it/crypto"
@@ -33,6 +34,7 @@ type JsonWebKey2020 struct {
 	id         string
 	pubkey     crypto.PublicKey
 	controller string
+	validity   methods.Validity
 }
 
 func NewJsonWebKey2020(id string, pubkey crypto.PublicKey, controller did.DID) *JsonWebKey2020 {
@@ -47,6 +49,7 @@ func NewJsonWebKey2020(id string, pubkey crypto.PublicKey, controller did.DID) *
 // and accept the publicKeyJwk field. If kp is nil, crypto.DefaultKeyPolicy is used.
 func NewJsonWebKey2020FromJSON(data []byte, kp *crypto.KeyPolicy) (*JsonWebKey2020, error) {
 	aux := struct {
+		methods.Validity
 		ID           string          `json:"id"`
 		Type         string          `json:"type"`
 		Controller   string          `json:"controller"`
@@ -71,16 +74,18 @@ func NewJsonWebKey2020FromJSON(data []byte, kp *crypto.KeyPolicy) (*JsonWebKey20
 	if err != nil {
 		return nil, fmt.Errorf("invalid publicKeyJwk: %w", err)
 	}
-	return &JsonWebKey2020{id: aux.ID, pubkey: pj.Pubkey, controller: aux.Controller}, nil
+	return &JsonWebKey2020{id: aux.ID, pubkey: pj.Pubkey, controller: aux.Controller, validity: aux.Validity}, nil
 }
 
 func (j JsonWebKey2020) MarshalJSON() ([]byte, error) {
 	return json.Marshal(struct {
+		methods.Validity
 		ID           string        `json:"id"`
 		Type         string        `json:"type"`
 		Controller   string        `json:"controller"`
 		PublicKeyJWK jwk.PublicJwk `json:"publicKeyJwk"`
 	}{
+		Validity:     j.validity,
 		ID:           j.ID(),
 		Type:         j.Type(),
 		Controller:   j.Controller(),
@@ -109,7 +114,15 @@ func (j JsonWebKey2020) JsonLdContext() string {
 	return JsonLdContext
 }
 
+// CheckValidity implements methods.ValidityChecker.
+func (j JsonWebKey2020) CheckValidity(at time.Time) error {
+	return j.validity.CheckValidity(at)
+}
+
 func (j JsonWebKey2020) VerifyBytes(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := j.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	if pub, ok := j.pubkey.(crypto.PublicKeySigningBytes); ok {
 		return pub.VerifyBytes(data, sig, opts...), nil
 	}
@@ -117,6 +130,9 @@ func (j JsonWebKey2020) VerifyBytes(data []byte, sig []byte, opts ...crypto.Sign
 }
 
 func (j JsonWebKey2020) VerifyASN1(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := j.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	if pub, ok := j.pubkey.(crypto.PublicKeySigningASN1); ok {
 		return pub.VerifyASN1(data, sig, opts...), nil
 	}
@@ -124,9 +140,12 @@ func (j JsonWebKey2020) VerifyASN1(data []byte, sig []byte, opts ...crypto.Signi
 }
 
 func (j JsonWebKey2020) PrivateKeyIsCompatible(local crypto.PrivateKeyKeyExchange) bool {
-	return local.PublicKeyIsCompatible(j.pubkey)
+	return j.CheckValidity(time.Now()) == nil && local.PublicKeyIsCompatible(j.pubkey)
 }
 
 func (j JsonWebKey2020) KeyExchange(local crypto.PrivateKeyKeyExchange) ([]byte, error) {
+	if err := j.CheckValidity(time.Now()); err != nil {
+		return nil, err
+	}
 	return local.KeyExchange(j.pubkey)
 }

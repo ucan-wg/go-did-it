@@ -1,6 +1,8 @@
 package crypto
 
 import (
+	"time"
+
 	"github.com/ucan-wg/go-varsig"
 )
 
@@ -9,6 +11,7 @@ type SigningOpts struct {
 	hash            Hash
 	payloadEncoding varsig.PayloadEncoding
 	ecdsaLowS       bool
+	time            time.Time
 
 	// if WithVarsig is used
 	algo   varsig.Algorithm
@@ -62,6 +65,14 @@ func (opts SigningOpts) VarsigMatch(algo varsig.Algorithm, curve uint64, keyLeng
 // EcdsaLowS returns true if the ECDSA low-S signature enforcement was requested.
 func (opts SigningOpts) EcdsaLowS() bool { return opts.ecdsaLowS }
 
+// TimeOrNow returns the time at which a verification method must be valid, or the current time if not specified.
+func (opts SigningOpts) TimeOrNow() time.Time {
+	if opts.time.IsZero() {
+		return time.Now()
+	}
+	return opts.time
+}
+
 type SigningOption func(opts *SigningOpts)
 
 // WithSigningHash specify the hash algorithm to be used for signatures
@@ -98,8 +109,23 @@ func WithPayloadEncoding(encoding varsig.PayloadEncoding) SigningOption {
 	}
 }
 
+// WithTime specify the time at which a verification method must be neither revoked nor expired,
+// instead of the current time. A zero time means the current time.
+//
+// The time must come from a trusted source, never from the signer (e.g. a date in the signed
+// message): otherwise, the holder of a compromised key can backdate a signature to before the
+// revocation. See https://www.w3.org/TR/cid-1.0/#revocation-semantics.
+//
+// This only applies when verifying with a verification method of a DID document. Signing, or
+// verifying directly with a PublicKey, ignores it as keys have no deadline by themselves.
+func WithTime(t time.Time) SigningOption {
+	return func(opts *SigningOpts) {
+		opts.time = t
+	}
+}
+
 // WithVarsig configure the signing or verification parameters from a varsig.
-// If you use WithVarsig, you should NOT use other options.
+// If you use WithVarsig, you should NOT use other options, except WithTime.
 func WithVarsig(vsig varsig.Varsig) SigningOption {
 	return func(opts *SigningOpts) {
 		opts.payloadEncoding = vsig.PayloadEncoding()

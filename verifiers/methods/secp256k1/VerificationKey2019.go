@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/mr-tron/base58"
 
@@ -33,6 +34,7 @@ type VerificationKey2019 struct {
 	id         string
 	pubkey     *secp256k1.PublicKey
 	controller string
+	validity   methods.Validity
 }
 
 func NewVerificationKey2019(id string, pubkey *secp256k1.PublicKey, controller did.DID) *VerificationKey2019 {
@@ -51,6 +53,7 @@ func NewVerificationKey2019FromJSON(data []byte, kp *crypto.KeyPolicy) (*Verific
 		kp = crypto.DefaultKeyPolicy
 	}
 	aux := struct {
+		methods.Validity
 		ID              string `json:"id"`
 		Type            string `json:"type"`
 		Controller      string `json:"controller"`
@@ -80,16 +83,18 @@ func NewVerificationKey2019FromJSON(data []byte, kp *crypto.KeyPolicy) (*Verific
 	if !ok {
 		return nil, errors.New("publicKeyBase58 is not a secp256k1 key")
 	}
-	return &VerificationKey2019{id: aux.ID, pubkey: pubkey, controller: aux.Controller}, nil
+	return &VerificationKey2019{id: aux.ID, pubkey: pubkey, controller: aux.Controller, validity: aux.Validity}, nil
 }
 
 func (vm VerificationKey2019) MarshalJSON() ([]byte, error) {
 	return json.Marshal(struct {
+		methods.Validity
 		ID              string `json:"id"`
 		Type            string `json:"type"`
 		Controller      string `json:"controller"`
 		PublicKeyBase58 string `json:"publicKeyBase58"`
 	}{
+		Validity:        vm.validity,
 		ID:              vm.ID(),
 		Type:            vm.Type(),
 		Controller:      vm.Controller(),
@@ -118,18 +123,32 @@ func (vm VerificationKey2019) JsonLdContext() string {
 	return JsonLdContext
 }
 
+// CheckValidity implements methods.ValidityChecker.
+func (vm VerificationKey2019) CheckValidity(at time.Time) error {
+	return vm.validity.CheckValidity(at)
+}
+
 func (vm VerificationKey2019) VerifyBytes(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := vm.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	return vm.pubkey.VerifyBytes(data, sig, opts...), nil
 }
 
 func (vm VerificationKey2019) VerifyASN1(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := vm.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	return vm.pubkey.VerifyASN1(data, sig, opts...), nil
 }
 
 func (vm VerificationKey2019) PrivateKeyIsCompatible(local crypto.PrivateKeyKeyExchange) bool {
-	return local.PublicKeyIsCompatible(vm.pubkey)
+	return vm.CheckValidity(time.Now()) == nil && local.PublicKeyIsCompatible(vm.pubkey)
 }
 
 func (vm VerificationKey2019) KeyExchange(local crypto.PrivateKeyKeyExchange) ([]byte, error) {
+	if err := vm.CheckValidity(time.Now()); err != nil {
+		return nil, err
+	}
 	return local.KeyExchange(vm.pubkey)
 }

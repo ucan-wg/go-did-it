@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/ucan-wg/go-did-it"
 	"github.com/ucan-wg/go-did-it/crypto"
@@ -31,6 +32,7 @@ type MultiKey struct {
 	id         string
 	pubkey     crypto.PublicKey
 	controller string
+	validity   methods.Validity
 }
 
 func NewMultiKey(id string, pubkey crypto.PublicKey, controller did.DID) *MultiKey {
@@ -49,6 +51,7 @@ func NewMultiKeyFromJSON(data []byte, kp *crypto.KeyPolicy) (*MultiKey, error) {
 		kp = crypto.DefaultKeyPolicy
 	}
 	aux := struct {
+		methods.Validity
 		ID                 string `json:"id"`
 		Type               string `json:"type"`
 		Controller         string `json:"controller"`
@@ -70,7 +73,7 @@ func NewMultiKeyFromJSON(data []byte, kp *crypto.KeyPolicy) (*MultiKey, error) {
 	if err != nil {
 		return nil, fmt.Errorf("invalid publicKeyMultibase: %w", err)
 	}
-	return &MultiKey{id: aux.ID, pubkey: pub, controller: aux.Controller}, nil
+	return &MultiKey{id: aux.ID, pubkey: pub, controller: aux.Controller, validity: aux.Validity}, nil
 }
 
 // UnmarshalJSON always fails: decoding needs a crypto.KeyPolicy. See methods.ErrDirectUnmarshal.
@@ -80,11 +83,13 @@ func (m MultiKey) UnmarshalJSON([]byte) error {
 
 func (m MultiKey) MarshalJSON() ([]byte, error) {
 	return json.Marshal(struct {
+		methods.Validity
 		ID                 string `json:"id"`
 		Type               string `json:"type"`
 		Controller         string `json:"controller"`
 		PublicKeyMultibase string `json:"publicKeyMultibase"`
 	}{
+		Validity:           m.validity,
 		ID:                 m.ID(),
 		Type:               m.Type(),
 		Controller:         m.Controller(),
@@ -108,7 +113,15 @@ func (m MultiKey) JsonLdContext() string {
 	return JsonLdContext
 }
 
+// CheckValidity implements methods.ValidityChecker.
+func (m MultiKey) CheckValidity(at time.Time) error {
+	return m.validity.CheckValidity(at)
+}
+
 func (m MultiKey) VerifyBytes(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := m.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	if pub, ok := m.pubkey.(crypto.PublicKeySigningBytes); ok {
 		return pub.VerifyBytes(data, sig, opts...), nil
 	}
@@ -116,6 +129,9 @@ func (m MultiKey) VerifyBytes(data []byte, sig []byte, opts ...crypto.SigningOpt
 }
 
 func (m MultiKey) VerifyASN1(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := m.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	if pub, ok := m.pubkey.(crypto.PublicKeySigningASN1); ok {
 		return pub.VerifyASN1(data, sig, opts...), nil
 	}
@@ -123,9 +139,12 @@ func (m MultiKey) VerifyASN1(data []byte, sig []byte, opts ...crypto.SigningOpti
 }
 
 func (m MultiKey) PrivateKeyIsCompatible(local crypto.PrivateKeyKeyExchange) bool {
-	return local.PublicKeyIsCompatible(m.pubkey)
+	return m.CheckValidity(time.Now()) == nil && local.PublicKeyIsCompatible(m.pubkey)
 }
 
 func (m MultiKey) KeyExchange(local crypto.PrivateKeyKeyExchange) ([]byte, error) {
+	if err := m.CheckValidity(time.Now()); err != nil {
+		return nil, err
+	}
 	return local.KeyExchange(m.pubkey)
 }

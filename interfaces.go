@@ -46,7 +46,9 @@ type Document interface {
 	// for different purpose or different time.
 	AlsoKnownAs() []*url.URL
 
-	// VerificationMethods returns all the VerificationMethod known in the document.
+	// VerificationMethods returns the document's top-level verification methods, by ID.
+	// To pick a method for a particular purpose, use the relationship getters below instead.
+	// Revoked and expired methods are included, here and in the relationship getters, but using them fails.
 	VerificationMethods() map[string]VerificationMethod
 
 	// Authentication defines how the DID is able to authenticate, for purposes such as logging into a website
@@ -108,9 +110,11 @@ type VerificationMethodSignature interface {
 	VerificationMethod
 
 	// VerifyBytes checks that 'sig' is a valid "raw bytes" signature of 'data'.
+	// It returns an error if the method is revoked or expired, now or at the time given by crypto.WithTime.
 	VerifyBytes(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error)
 
 	// VerifyASN1 checks that 'sig' is a valid ASN.1 signature of 'data'.
+	// It returns an error if the method is revoked or expired, now or at the time given by crypto.WithTime.
 	VerifyASN1(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error)
 }
 
@@ -120,8 +124,10 @@ type VerificationMethodKeyAgreement interface {
 	VerificationMethod
 
 	// PrivateKeyIsCompatible checks that the given PrivateKey is compatible with this method.
+	// It returns false if the method is currently revoked or expired.
 	PrivateKeyIsCompatible(local crypto.PrivateKeyKeyExchange) bool
 
 	// KeyExchange computes the shared key using the given PrivateKey.
+	// It returns an error if the method is currently revoked or expired.
 	KeyExchange(local crypto.PrivateKeyKeyExchange) ([]byte, error)
 }

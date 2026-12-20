@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/mr-tron/base58"
 
@@ -32,6 +33,7 @@ type KeyAgreementKey2019 struct {
 	id         string
 	pubkey     *x25519.PublicKey
 	controller string
+	validity   methods.Validity
 }
 
 func NewKeyAgreementKey2019(id string, pubkey *x25519.PublicKey, controller did.DID) *KeyAgreementKey2019 {
@@ -50,6 +52,7 @@ func NewKeyAgreementKey2019FromJSON(data []byte, kp *crypto.KeyPolicy) (*KeyAgre
 		kp = crypto.DefaultKeyPolicy
 	}
 	aux := struct {
+		methods.Validity
 		ID              string `json:"id"`
 		Type            string `json:"type"`
 		Controller      string `json:"controller"`
@@ -79,16 +82,18 @@ func NewKeyAgreementKey2019FromJSON(data []byte, kp *crypto.KeyPolicy) (*KeyAgre
 	if !ok {
 		return nil, errors.New("publicKeyBase58 is not an X25519 key")
 	}
-	return &KeyAgreementKey2019{id: aux.ID, pubkey: pubkey, controller: aux.Controller}, nil
+	return &KeyAgreementKey2019{id: aux.ID, pubkey: pubkey, controller: aux.Controller, validity: aux.Validity}, nil
 }
 
 func (k KeyAgreementKey2019) MarshalJSON() ([]byte, error) {
 	return json.Marshal(struct {
+		methods.Validity
 		ID              string `json:"id"`
 		Type            string `json:"type"`
 		Controller      string `json:"controller"`
 		PublicKeyBase58 string `json:"publicKeyBase58"`
 	}{
+		Validity:        k.validity,
 		ID:              k.ID(),
 		Type:            k.Type(),
 		Controller:      k.Controller(),
@@ -117,10 +122,18 @@ func (k KeyAgreementKey2019) JsonLdContext() string {
 	return JsonLdContext2019
 }
 
+// CheckValidity implements methods.ValidityChecker.
+func (k KeyAgreementKey2019) CheckValidity(at time.Time) error {
+	return k.validity.CheckValidity(at)
+}
+
 func (k KeyAgreementKey2019) PrivateKeyIsCompatible(local crypto.PrivateKeyKeyExchange) bool {
-	return local.PublicKeyIsCompatible(k.pubkey)
+	return k.CheckValidity(time.Now()) == nil && local.PublicKeyIsCompatible(k.pubkey)
 }
 
 func (k KeyAgreementKey2019) KeyExchange(local crypto.PrivateKeyKeyExchange) ([]byte, error) {
+	if err := k.CheckValidity(time.Now()); err != nil {
+		return nil, err
+	}
 	return local.KeyExchange(k.pubkey)
 }

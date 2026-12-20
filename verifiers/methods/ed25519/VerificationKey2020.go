@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/ucan-wg/go-did-it"
 	"github.com/ucan-wg/go-did-it/crypto"
@@ -30,6 +31,7 @@ type VerificationKey2020 struct {
 	id         string
 	pubkey     ed25519.PublicKey
 	controller string
+	validity   methods.Validity
 }
 
 func NewVerificationKey2020(id string, pubkey ed25519.PublicKey, controller did.DID) *VerificationKey2020 {
@@ -48,6 +50,7 @@ func NewVerificationKey2020FromJSON(data []byte, kp *crypto.KeyPolicy) (*Verific
 		kp = crypto.DefaultKeyPolicy
 	}
 	aux := struct {
+		methods.Validity
 		ID                 string `json:"id"`
 		Type               string `json:"type"`
 		Controller         string `json:"controller"`
@@ -73,16 +76,18 @@ func NewVerificationKey2020FromJSON(data []byte, kp *crypto.KeyPolicy) (*Verific
 	if !ok {
 		return nil, errors.New("publicKeyMultibase is not an Ed25519 key")
 	}
-	return &VerificationKey2020{id: aux.ID, pubkey: pubkey, controller: aux.Controller}, nil
+	return &VerificationKey2020{id: aux.ID, pubkey: pubkey, controller: aux.Controller, validity: aux.Validity}, nil
 }
 
 func (v VerificationKey2020) MarshalJSON() ([]byte, error) {
 	return json.Marshal(struct {
+		methods.Validity
 		ID                 string `json:"id"`
 		Type               string `json:"type"`
 		Controller         string `json:"controller"`
 		PublicKeyMultibase string `json:"publicKeyMultibase"`
 	}{
+		Validity:           v.validity,
 		ID:                 v.ID(),
 		Type:               v.Type(),
 		Controller:         v.Controller(),
@@ -111,10 +116,21 @@ func (v VerificationKey2020) JsonLdContext() string {
 	return JsonLdContext2020
 }
 
+// CheckValidity implements methods.ValidityChecker.
+func (v VerificationKey2020) CheckValidity(at time.Time) error {
+	return v.validity.CheckValidity(at)
+}
+
 func (v VerificationKey2020) VerifyBytes(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := v.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	return v.pubkey.VerifyBytes(data, sig, opts...), nil
 }
 
 func (v VerificationKey2020) VerifyASN1(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := v.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	return v.pubkey.VerifyASN1(data, sig, opts...), nil
 }
