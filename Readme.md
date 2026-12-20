@@ -159,6 +159,10 @@ Similarly, parsing DID documents (e.g. resolved through `did:web`) only understa
 | `P256Key2021`                       | P-256 signatures                         |
 | `X25519KeyAgreementKey2020`         | X25519 key agreement                     |
 
+All built-in methods enforce the optional [`revoked` and `expires` timestamps](https://www.w3.org/TR/cid-1.0/#verification-methods) on each use. Documents still report inactive methods, including in getters such as `Authentication()` and `KeyAgreement()`, but those methods refuse to verify signatures or perform key agreement.
+
+To verify a signature made in the past, pass `crypto.WithTime(t)` to check those timestamps at that time instead of now. `t` must come from a trusted source, never from the signer.
+
 ### Supported Cryptographic Algorithms
 
 | Algorithm       | Signature Format                   | Public Key Formats                  | Private Key Formats       | Key Agreement  |

@@ -2,12 +2,20 @@ package document
 
 import (
 	"encoding/json"
+	"fmt"
 	"testing"
+	"testing/synctest"
+	"time"
 
 	"github.com/stretchr/testify/require"
 
+	"github.com/ucan-wg/go-did-it"
+	"github.com/ucan-wg/go-did-it/crypto"
 	_ "github.com/ucan-wg/go-did-it/crypto/all"
+	"github.com/ucan-wg/go-did-it/crypto/p256"
+	"github.com/ucan-wg/go-did-it/didtest"
 	_ "github.com/ucan-wg/go-did-it/verifiers/did-key"
+	"github.com/ucan-wg/go-did-it/verifiers/methods"
 	"github.com/ucan-wg/go-did-it/verifiers/methods/ed25519"
 	"github.com/ucan-wg/go-did-it/verifiers/methods/jsonwebkey"
 	"github.com/ucan-wg/go-did-it/verifiers/methods/x25519"
@@ -260,4 +268,91 @@ func requireDocEqual(t *testing.T, expected, actual string) {
 			require.JSONEq(t, string(v), string(propsActual[k]), "--> on property \"%s\"", k)
 		}
 	}
+}
+
+func TestEmbeddedDeadlineRoundTrip(t *testing.T) {
+	key := didtest.PersonaAlice.PubKey().ToPublicKeyMultibase()
+	data := fmt.Sprintf(`{
+		"@context":["https://www.w3.org/ns/did/v1"],
+		"id":"did:example:123",
+		"authentication":[{
+			"id":"#key", "controller":"did:example:123", "type":"Multikey",
+			"publicKeyMultibase":%q, "revoked":"2024-01-01T00:00:00Z"
+		}]
+	}`, key)
+	doc, err := FromJsonBytes([]byte(data), nil)
+	require.NoError(t, err)
+	requireRevoked := func(doc *Document) {
+		require.Len(t, doc.Authentication(), 1)
+		_, err := doc.Authentication()[0].VerifyBytes(nil, nil)
+		require.ErrorIs(t, err, methods.ErrRevoked)
+	}
+	requireRevoked(doc)
+	encoded, err := json.Marshal(doc)
+	require.NoError(t, err)
+	require.JSONEq(t, data, string(encoded))
+	reparsed, err := FromJsonBytes(encoded, nil)
+	require.NoError(t, err)
+	requireRevoked(reparsed)
+}
+
+func TestRelationshipExpiration(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		pub, priv, err := p256.GenerateKeyPair()
+		require.NoError(t, err)
+		deadline := time.Now().Add(time.Hour)
+		data := fmt.Sprintf(`{
+			"@context":["https://www.w3.org/ns/did/v1"],
+			"id":"did:example:123",
+			"verificationMethod":[{
+				"id":"#key", "controller":"did:example:123", "type":"Multikey",
+				"publicKeyMultibase":%q, "expires":%q, "revoked":%q
+			}],
+			"authentication":["#key"], "assertionMethod":["#key"],
+			"keyAgreement":["#key"], "capabilityInvocation":["#key"],
+			"capabilityDelegation":["#key"]
+		}`, pub.ToPublicKeyMultibase(), deadline.Format(time.RFC3339), deadline.Add(time.Hour).Format(time.RFC3339))
+		policy := crypto.NewKeyPolicy(p256.KeyType())
+		doc, err := FromJsonBytes([]byte(data), policy)
+		require.NoError(t, err)
+		message := []byte("challenge")
+		sig, err := priv.SignToASN1(message)
+		require.NoError(t, err)
+
+		// The document always reports the method, which can only be used until the deadline.
+		requireActive := func(doc *Document, active bool, opts ...crypto.SigningOption) {
+			t.Helper()
+			require.Contains(t, doc.VerificationMethods(), "#key")
+			for _, relationship := range [][]did.VerificationMethodSignature{
+				doc.Authentication(), doc.Assertion(), doc.CapabilityInvocation(), doc.CapabilityDelegation(),
+			} {
+				require.Len(t, relationship, 1)
+				ok, _ := did.TryAllVerifyASN1(relationship, message, sig, opts...)
+				require.Equal(t, active, ok)
+			}
+		}
+
+		time.Sleep(time.Until(deadline) - time.Nanosecond)
+		requireActive(doc, true)
+		requireActive(doc, false, crypto.WithTime(deadline))
+		_, _, err = did.FindMatchingKeyAgreement(doc.KeyAgreement(), priv)
+		require.NoError(t, err)
+
+		time.Sleep(time.Nanosecond)
+		requireActive(doc, false)
+		requireActive(doc, true, crypto.WithTime(deadline.Add(-time.Nanosecond)))
+		require.Len(t, doc.KeyAgreement(), 1)
+		_, _, err = did.FindMatchingKeyAgreement(doc.KeyAgreement(), priv)
+		require.Error(t, err)
+		key, err := doc.KeyAgreement()[0].KeyExchange(priv)
+		require.ErrorIs(t, err, methods.ErrExpired)
+		require.Nil(t, key)
+
+		encoded, err := json.Marshal(doc)
+		require.NoError(t, err)
+		require.JSONEq(t, data, string(encoded))
+		reparsed, err := FromJsonBytes(encoded, policy)
+		require.NoError(t, err)
+		requireActive(reparsed, false)
+	})
 }

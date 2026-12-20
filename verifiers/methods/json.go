@@ -22,7 +22,8 @@ var ErrDirectUnmarshal = errors.New("a verification method cannot be decoded wit
 // package directly), so that disallowed algorithms are rejected before their key data is
 // even parsed. The registry itself carries no policy: which method types are decodable is
 // a format capability controlled by imports, while which key algorithms are accepted is
-// controlled solely by kp.
+// controlled solely by kp. Methods that accept revoked or expires must parse
+// and preserve those fields and implement ValidityChecker.
 type FromJsonFunc func(data []byte, kp *crypto.KeyPolicy) (did.VerificationMethod, error)
 
 // registry maps verification method types (e.g. "Multikey") to their decoding function.
@@ -50,7 +51,9 @@ func UnmarshalJSON(data []byte, kp *crypto.KeyPolicy) (did.VerificationMethod, e
 	}
 
 	var aux struct {
-		Type string
+		Type    string
+		Revoked json.RawMessage
+		Expires json.RawMessage
 	}
 	if err := json.Unmarshal(data, &aux); err != nil {
 		return nil, err
@@ -67,5 +70,14 @@ func UnmarshalJSON(data []byte, kp *crypto.KeyPolicy) (did.VerificationMethod, e
 		return nil, fmt.Errorf("unknown verification type: %s", aux.Type)
 	}
 
-	return fn(data, kp)
+	method, err := fn(data, kp)
+	if err != nil {
+		return nil, err
+	}
+	if len(aux.Revoked) != 0 || len(aux.Expires) != 0 {
+		if _, ok := method.(ValidityChecker); !ok {
+			return nil, fmt.Errorf("verification method type %q does not support revoked or expires", aux.Type)
+		}
+	}
+	return method, nil
 }

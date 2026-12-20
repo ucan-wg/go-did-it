@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/ucan-wg/go-did-it"
 	"github.com/ucan-wg/go-did-it/crypto"
@@ -30,6 +31,7 @@ type KeyAgreementKey2020 struct {
 	id         string
 	pubkey     *x25519.PublicKey
 	controller string
+	validity   methods.Validity
 }
 
 func NewKeyAgreementKey2020(id string, pubkey *x25519.PublicKey, controller did.DID) *KeyAgreementKey2020 {
@@ -48,6 +50,7 @@ func NewKeyAgreementKey2020FromJSON(data []byte, kp *crypto.KeyPolicy) (*KeyAgre
 		kp = crypto.DefaultKeyPolicy
 	}
 	aux := struct {
+		methods.Validity
 		ID                 string `json:"id"`
 		Type               string `json:"type"`
 		Controller         string `json:"controller"`
@@ -73,16 +76,18 @@ func NewKeyAgreementKey2020FromJSON(data []byte, kp *crypto.KeyPolicy) (*KeyAgre
 	if !ok {
 		return nil, errors.New("publicKeyMultibase is not an X25519 key")
 	}
-	return &KeyAgreementKey2020{id: aux.ID, pubkey: pubkey, controller: aux.Controller}, nil
+	return &KeyAgreementKey2020{id: aux.ID, pubkey: pubkey, controller: aux.Controller, validity: aux.Validity}, nil
 }
 
 func (k KeyAgreementKey2020) MarshalJSON() ([]byte, error) {
 	return json.Marshal(struct {
+		methods.Validity
 		ID                 string `json:"id"`
 		Type               string `json:"type"`
 		Controller         string `json:"controller"`
 		PublicKeyMultibase string `json:"publicKeyMultibase"`
 	}{
+		Validity:           k.validity,
 		ID:                 k.ID(),
 		Type:               k.Type(),
 		Controller:         k.Controller(),
@@ -111,10 +116,18 @@ func (k KeyAgreementKey2020) JsonLdContext() string {
 	return JsonLdContext2020
 }
 
+// CheckValidity implements methods.ValidityChecker.
+func (k KeyAgreementKey2020) CheckValidity(at time.Time) error {
+	return k.validity.CheckValidity(at)
+}
+
 func (k KeyAgreementKey2020) PrivateKeyIsCompatible(local crypto.PrivateKeyKeyExchange) bool {
-	return local.PublicKeyIsCompatible(k.pubkey)
+	return k.CheckValidity(time.Now()) == nil && local.PublicKeyIsCompatible(k.pubkey)
 }
 
 func (k KeyAgreementKey2020) KeyExchange(local crypto.PrivateKeyKeyExchange) ([]byte, error) {
+	if err := k.CheckValidity(time.Now()); err != nil {
+		return nil, err
+	}
 	return local.KeyExchange(k.pubkey)
 }

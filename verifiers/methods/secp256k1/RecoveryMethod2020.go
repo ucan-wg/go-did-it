@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/ucan-wg/go-did-it"
 	"github.com/ucan-wg/go-did-it/crypto"
@@ -37,6 +38,7 @@ var _ did.VerificationMethodSignature = &RecoveryMethod2020{}
 type RecoveryMethod2020 struct {
 	id         string
 	controller string
+	validity   methods.Validity
 
 	// exactly one of these is set
 	pubKeyJwk        *jwk.PublicJwk       // publicKeyJwk
@@ -86,6 +88,7 @@ func NewRecoveryMethod2020FromJSON(data []byte, kp *crypto.KeyPolicy) (*Recovery
 		kp = crypto.DefaultKeyPolicy
 	}
 	aux := struct {
+		methods.Validity
 		ID                  string          `json:"id"`
 		Type                string          `json:"type"`
 		Controller          string          `json:"controller"`
@@ -127,7 +130,7 @@ func NewRecoveryMethod2020FromJSON(data []byte, kp *crypto.KeyPolicy) (*Recovery
 		return nil, fmt.Errorf("exactly one key material field must be present, got %d", count)
 	}
 
-	vm := &RecoveryMethod2020{id: aux.ID, controller: aux.Controller}
+	vm := &RecoveryMethod2020{id: aux.ID, controller: aux.Controller, validity: aux.Validity}
 	switch {
 	case hasJwk:
 		pj, err := jwk.PublicFromJSON(aux.PublicKeyJwk, kp)
@@ -171,6 +174,7 @@ func NewRecoveryMethod2020FromJSON(data []byte, kp *crypto.KeyPolicy) (*Recovery
 
 func (vm RecoveryMethod2020) MarshalJSON() ([]byte, error) {
 	out := struct {
+		methods.Validity
 		ID                  string         `json:"id"`
 		Type                string         `json:"type"`
 		Controller          string         `json:"controller"`
@@ -179,6 +183,7 @@ func (vm RecoveryMethod2020) MarshalJSON() ([]byte, error) {
 		EthereumAddress     string         `json:"ethereumAddress,omitempty"`
 		BlockchainAccountId string         `json:"blockchainAccountId,omitempty"`
 	}{
+		Validity:   vm.validity,
 		ID:         vm.ID(),
 		Type:       vm.Type(),
 		Controller: vm.Controller(),
@@ -217,6 +222,11 @@ func (vm RecoveryMethod2020) JsonLdContext() string {
 	return JsonLdContext2020
 }
 
+// CheckValidity implements methods.ValidityChecker.
+func (vm RecoveryMethod2020) CheckValidity(at time.Time) error {
+	return vm.validity.CheckValidity(at)
+}
+
 // VerifyBytes verifies a secp256k1 ECDSA signature using public key recovery.
 // The signature must be 65 bytes: [recovery_flag (1 byte) | R (32 bytes) | S (32 bytes)].
 // The public key is recovered from the signature and compared against the stored key material.
@@ -225,6 +235,9 @@ func (vm RecoveryMethod2020) JsonLdContext() string {
 //   - publicKeyJwk / publicKeyHex: SHA-256 (per the ES256K-R spec)
 //   - ethereumAddress / blockchainAccountId: Keccak-256 (Ethereum wallets sign with Keccak-256)
 func (vm RecoveryMethod2020) VerifyBytes(data []byte, sig []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := vm.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	if len(sig) != 65 {
 		return false, fmt.Errorf("EcdsaSecp256k1RecoveryMethod2020: expected 65-byte compact signature, got %d bytes", len(sig))
 	}
@@ -270,7 +283,10 @@ func (vm RecoveryMethod2020) defaultHash() crypto.Hash {
 
 // VerifyASN1 is not supported: ASN.1 DER signatures do not include a recovery flag.
 // Use VerifyBytes with a 65-byte compact signature instead.
-func (vm RecoveryMethod2020) VerifyASN1(_ []byte, _ []byte, _ ...crypto.SigningOption) (bool, error) {
+func (vm RecoveryMethod2020) VerifyASN1(_ []byte, _ []byte, opts ...crypto.SigningOption) (bool, error) {
+	if err := vm.CheckValidity(crypto.CollectSigningOptions(opts).TimeOrNow()); err != nil {
+		return false, err
+	}
 	return false, errors.New("EcdsaSecp256k1RecoveryMethod2020 does not support ASN.1 signatures; use VerifyBytes with a 65-byte compact signature")
 }
 
