@@ -3,7 +3,8 @@ package didplcctl
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"io"
 	"net/http"
@@ -181,11 +182,11 @@ func (r *Registry) fetchAuditLog(ctx context.Context, didStr string) (chain, err
 		return nil, err
 	}
 	var raw []struct {
-		DID       string          `json:"did"`
-		CID       string          `json:"cid"`
-		CreatedAt string          `json:"createdAt"`
-		Nullified bool            `json:"nullified"`
-		Operation json.RawMessage `json:"operation"`
+		DID       string         `json:"did"`
+		CID       string         `json:"cid"`
+		CreatedAt string         `json:"createdAt"`
+		Nullified bool           `json:"nullified"`
+		Operation jsontext.Value `json:"operation"`
 	}
 	if err := json.Unmarshal(body, &raw); err != nil {
 		return nil, fmt.Errorf("decoding audit log: %w", err)

@@ -2,7 +2,8 @@ package secp256k1vm
 
 import (
 	"encoding/hex"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"slices"
@@ -89,13 +90,13 @@ func NewRecoveryMethod2020FromJSON(data []byte, kp *crypto.KeyPolicy) (*Recovery
 	}
 	aux := struct {
 		methods.Validity
-		ID                  string          `json:"id"`
-		Type                string          `json:"type"`
-		Controller          string          `json:"controller"`
-		PublicKeyJwk        json.RawMessage `json:"publicKeyJwk,omitempty"`
-		PublicKeyHex        string          `json:"publicKeyHex,omitempty"`
-		EthereumAddress     string          `json:"ethereumAddress,omitempty"`
-		BlockchainAccountId string          `json:"blockchainAccountId,omitempty"`
+		ID                  string         `json:"id"`
+		Type                string         `json:"type"`
+		Controller          string         `json:"controller"`
+		PublicKeyJwk        jsontext.Value `json:"publicKeyJwk,omitempty"`
+		PublicKeyHex        string         `json:"publicKeyHex,omitempty"`
+		EthereumAddress     string         `json:"ethereumAddress,omitempty"`
+		BlockchainAccountId string         `json:"blockchainAccountId,omitempty"`
 	}{}
 	if err := json.Unmarshal(data, &aux); err != nil {
 		return nil, err

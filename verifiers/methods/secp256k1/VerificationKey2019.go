@@ -1,7 +1,7 @@
 package secp256k1vm
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"time"

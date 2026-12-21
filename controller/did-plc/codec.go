@@ -1,7 +1,8 @@
 package didplcctl
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 
@@ -164,7 +165,8 @@ func signWireOp(w opJSON, state State, signer Signer, rotKeys []rotationKey) (*o
 		return nil, fmt.Errorf("operation is %d bytes of DAG-CBOR, over the %d byte limit", len(enc.signed), maxOperationBytes)
 	}
 	w.Sig = enc.sig
-	jsonBytes, err := json.Marshal(w)
+	// json/v2 doesn't sort map keys by default: keep the submitted bytes stable.
+	jsonBytes, err := json.Marshal(w, json.Deterministic(true))
 	if err != nil {
 		return nil, err
 	}
@@ -213,7 +215,7 @@ func (c *codec) toWire(state State, prev *string) (opJSON, []rotationKey, error)
 // parsing
 
 // parseOp decodes any of the three operation types from its JSON wire form.
-func (c *codec) parseOp(data json.RawMessage) (*operation, error) {
+func (c *codec) parseOp(data jsontext.Value) (*operation, error) {
 	// opJSON carries the type discriminator as well as every plc_operation field, so the
 	// common case needs no second unmarshal.
 	var fields opJSON
@@ -236,7 +238,7 @@ func (c *codec) parseOp(data json.RawMessage) (*operation, error) {
 
 // buildOperation re-encodes an already-parsed plc_operation into DAG-CBOR and decodes its
 // keys. jsonBytes is kept verbatim so the operation can be resubmitted unchanged.
-func (c *codec) buildOperation(raw opJSON, jsonBytes json.RawMessage) (*operation, error) {
+func (c *codec) buildOperation(raw opJSON, jsonBytes jsontext.Value) (*operation, error) {
 	enc, err := buildEncodings(raw.cborMap(), raw.Sig)
 	if err != nil {
 		return nil, err
@@ -357,7 +359,7 @@ func signTombstone(signer Signer, prevCID string, authorized []rotationKey) (*op
 	return &operation{encodings: enc, jsonBytes: jsonBytes, prevCID: &prevCID}, nil
 }
 
-func parseTombstone(data json.RawMessage) (*operation, error) {
+func parseTombstone(data jsontext.Value) (*operation, error) {
 	var raw tombstoneJSON
 	if err := json.Unmarshal(data, &raw); err != nil {
 		return nil, err

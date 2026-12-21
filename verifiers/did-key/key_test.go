@@ -2,7 +2,7 @@ package didkey_test
 
 import (
 	"encoding/base64"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"testing"
 

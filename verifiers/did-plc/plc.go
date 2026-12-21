@@ -1,7 +1,7 @@
 package didplc
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -105,7 +105,7 @@ func (d DidPlc) Document(opts ...did.ResolutionOption) (did.Document, error) {
 
 	// limit at 1MB to avoid abuse
 	limiter := io.LimitReader(res.Body, 1<<20)
-	err = json.NewDecoder(limiter).Decode(&aux)
+	err = json.UnmarshalRead(limiter, &aux)
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", did.ErrResolutionFailure, err)
 	}

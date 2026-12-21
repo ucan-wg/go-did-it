@@ -1,7 +1,8 @@
 package didplcctl
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"strings"
 
@@ -46,7 +47,7 @@ func (l legacyCreateJSON) cborMap() map[string]any {
 // format, exactly as the registry does: the recovery key and the signing key become the
 // rotation keys, in that order, and the signing key also becomes the "atproto"
 // verification method.
-func (c *codec) parseLegacyCreate(data json.RawMessage) (*operation, error) {
+func (c *codec) parseLegacyCreate(data jsontext.Value) (*operation, error) {
 	var raw legacyCreateJSON
 	if err := json.Unmarshal(data, &raw); err != nil {
 		return nil, fmt.Errorf("legacy create: %w", err)

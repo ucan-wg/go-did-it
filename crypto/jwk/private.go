@@ -1,7 +1,7 @@
 package jwk
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 
@@ -27,7 +27,8 @@ func (pj PrivateJwk) MarshalJSON() ([]byte, error) {
 	if pj.Use != "" {
 		params["use"] = pj.Use
 	}
-	return json.Marshal(params)
+	// json/v2 doesn't sort map keys by default: keep the output stable.
+	return json.Marshal(params, json.Deterministic(true))
 }
 
 func (pj *PrivateJwk) UnmarshalJSON(bytes []byte) error {

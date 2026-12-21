@@ -3,7 +3,8 @@ package testvectors
 import (
 	"embed"
 	"encoding/hex"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"strings"
 
 	"github.com/mr-tron/base58"
@@ -62,7 +63,7 @@ func LoadTestVectors(filename string) ([]Vector, error) {
 
 	var res []Vector
 
-	var vectorsData map[string]map[string]json.RawMessage
+	var vectorsData map[string]map[string]jsontext.Value
 	if err := json.Unmarshal(data, &vectorsData); err != nil {
 		return nil, err
 	}
@@ -87,7 +88,7 @@ func LoadTestVectors(filename string) ([]Vector, error) {
 		}
 
 		if v["verificationMethod"] != nil {
-			var vm map[string]json.RawMessage
+			var vm map[string]jsontext.Value
 			if err = json.Unmarshal(v["verificationMethod"], &vm); err != nil {
 				return nil, err
 			}
@@ -148,7 +149,7 @@ func LoadTestVectors(filename string) ([]Vector, error) {
 		}
 
 		if v["verificationKeyPair"] != nil {
-			var vkp map[string]json.RawMessage
+			var vkp map[string]jsontext.Value
 			if err = json.Unmarshal(v["verificationKeyPair"], &vkp); err != nil {
 				return nil, err
 			}
@@ -221,7 +222,7 @@ func LoadTestVectors(filename string) ([]Vector, error) {
 		}
 
 		if v["keyAgreementKeyPair"] != nil {
-			var kakp map[string]json.RawMessage
+			var kakp map[string]jsontext.Value
 			if err = json.Unmarshal(v["keyAgreementKeyPair"], &kakp); err != nil {
 				return nil, err
 			}

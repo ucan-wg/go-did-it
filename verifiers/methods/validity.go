@@ -1,7 +1,7 @@
 package methods
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"regexp"
 	"time"
