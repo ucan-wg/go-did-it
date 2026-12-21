@@ -1,7 +1,8 @@
 package didkey
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -17,7 +18,7 @@ func TestDocument(t *testing.T) {
 	doc, err := d.Document(did.WithResolutionHintVerificationMethod("Ed25519VerificationKey2020"))
 	require.NoError(t, err)
 
-	bytes, err := json.MarshalIndent(doc, "", "  ")
+	bytes, err := json.Marshal(doc, jsontext.WithIndent("  "))
 	require.NoError(t, err)
 
 	const expected = `{
@@ -79,7 +80,7 @@ func TestVectors(t *testing.T) {
 
 					doc, err := d.Document(opts...)
 					require.NoError(t, err)
-					bytes, err := json.MarshalIndent(doc, "", "  ")
+					bytes, err := json.Marshal(doc, jsontext.WithIndent("  "))
 					require.NoError(t, err)
 					requireDocEqual(t, vector.Document, string(bytes))
 				})
@@ -91,27 +92,27 @@ func TestVectors(t *testing.T) {
 // Some variations in the DID document are legal, so we can't just require.JSONEq() to compare two of them.
 // This function does its best to compare two documents, regardless of those variations.
 func requireDocEqual(t *testing.T, expected, actual string) {
-	propsExpected := map[string]json.RawMessage{}
+	propsExpected := map[string]jsontext.Value{}
 	err := json.Unmarshal([]byte(expected), &propsExpected)
 	require.NoError(t, err)
 
-	propsActual := map[string]json.RawMessage{}
+	propsActual := map[string]jsontext.Value{}
 	err = json.Unmarshal([]byte(actual), &propsActual)
 	require.NoError(t, err)
 
 	require.Equal(t, len(propsExpected), len(propsActual))
 
 	// if a VerificationMethod is defined inline in the properties below, we move it to vmExpected and replace it with the VM ID
-	var vmExpected []json.RawMessage
+	var vmExpected []jsontext.Value
 	err = json.Unmarshal(propsExpected["verificationMethod"], &vmExpected)
 	require.NoError(t, err)
 
 	for _, s := range []string{"authentication", "assertionMethod", "keyAgreement", "capabilityInvocation", "capabilityDelegation"} {
-		var vms []json.RawMessage
+		var vms []jsontext.Value
 		err = json.Unmarshal(propsExpected[s], &vms)
 		require.NoError(t, err)
 		for _, vmBytes := range vms {
-			vm := map[string]json.RawMessage{}
+			vm := map[string]jsontext.Value{}
 			if err := json.Unmarshal(vmBytes, &vm); err == nil {
 				vmExpected = append(vmExpected, vmBytes)
 				propsExpected[s] = append([]byte("[ "), append(vm["id"], []byte(" ]")...)...)
@@ -120,16 +121,16 @@ func requireDocEqual(t *testing.T, expected, actual string) {
 	}
 
 	// Same for actual
-	var vmActual []json.RawMessage
+	var vmActual []jsontext.Value
 	err = json.Unmarshal(propsActual["verificationMethod"], &vmActual)
 	require.NoError(t, err)
 
 	for _, s := range []string{"authentication", "assertionMethod", "keyAgreement", "capabilityInvocation", "capabilityDelegation"} {
-		var vms []json.RawMessage
+		var vms []jsontext.Value
 		err = json.Unmarshal(propsActual[s], &vms)
 		require.NoError(t, err)
 		for _, vmBytes := range vms {
-			vm := map[string]json.RawMessage{}
+			vm := map[string]jsontext.Value{}
 			if err := json.Unmarshal(vmBytes, &vm); err == nil {
 				vmActual = append(vmActual, vmBytes)
 				propsActual[s] = append([]byte("[ "), append(vm["id"], []byte(" ]")...)...)

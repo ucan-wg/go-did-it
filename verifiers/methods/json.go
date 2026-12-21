@@ -1,7 +1,8 @@
 package methods
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"sync"
@@ -51,9 +52,9 @@ func UnmarshalJSON(data []byte, kp *crypto.KeyPolicy) (did.VerificationMethod, e
 	}
 
 	var aux struct {
-		Type    string
-		Revoked json.RawMessage
-		Expires json.RawMessage
+		Type    string         `json:"type"`
+		Revoked jsontext.Value `json:"revoked"`
+		Expires jsontext.Value `json:"expires"`
 	}
 	if err := json.Unmarshal(data, &aux); err != nil {
 		return nil, err

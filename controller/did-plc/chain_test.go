@@ -5,7 +5,8 @@ import (
 	"context"
 	"crypto/elliptic"
 	"encoding/base64"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"io"
 	"math/big"
@@ -81,11 +82,11 @@ func auditFor(t *testing.T, name string, opts ...Option) (*Registry, string) {
 	audit := loadFixture(t, name)
 
 	var entries []struct {
-		Nullified bool            `json:"nullified"`
-		Operation json.RawMessage `json:"operation"`
+		Nullified bool           `json:"nullified"`
+		Operation jsontext.Value `json:"operation"`
 	}
 	require.NoError(t, json.Unmarshal([]byte(audit), &entries))
-	ops := []json.RawMessage{}
+	ops := []jsontext.Value{}
 	for _, e := range entries {
 		if !e.Nullified {
 			ops = append(ops, e.Operation)
@@ -251,11 +252,11 @@ type craftedOp struct {
 func craftHistory(t *testing.T, reg *Registry, ops []craftedOp) (didStr string, audit string) {
 	t.Helper()
 	type entry struct {
-		DID       string          `json:"did"`
-		CID       string          `json:"cid"`
-		CreatedAt string          `json:"createdAt"`
-		Nullified bool            `json:"nullified"`
-		Operation json.RawMessage `json:"operation"`
+		DID       string         `json:"did"`
+		CID       string         `json:"cid"`
+		CreatedAt string         `json:"createdAt"`
+		Nullified bool           `json:"nullified"`
+		Operation jsontext.Value `json:"operation"`
 	}
 	var entries []entry
 	var cids []string

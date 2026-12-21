@@ -1,8 +1,10 @@
 package document
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
+	"strings"
 	"testing"
 	"testing/synctest"
 	"time"
@@ -74,6 +76,83 @@ func TestRoundTrip(t *testing.T) {
 			requireDocEqual(t, tc.strDoc, string(roundtrip))
 		})
 	}
+}
+
+// TestStrictDecoding locks in the json/v2 decoding rules that encoding/json (v1) didn't enforce.
+// Each tampered document would otherwise decode fine: duplicated members repeat the same value,
+// so only the strictness itself can reject them.
+func TestStrictDecoding(t *testing.T) {
+	const vmType = `"type": "Ed25519VerificationKey2020"`
+	const topId = `"id": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK",`
+
+	for _, tc := range []struct {
+		name    string
+		old     string
+		new     string
+		checkFn func(t *testing.T, err error)
+	}{
+		{
+			// v1 kept the last value, so a registry dispatch and the per-type decoder could disagree
+			name:    "duplicate member in a verification method",
+			old:     vmType,
+			new:     vmType + ", " + vmType,
+			checkFn: requireDuplicateName,
+		},
+		{
+			name:    "duplicate member with an escaped name",
+			old:     vmType,
+			new:     vmType + `, "t\u0079pe": "Ed25519VerificationKey2020"`,
+			checkFn: requireDuplicateName,
+		},
+		{
+			name:    "duplicate top-level member",
+			old:     topId,
+			new:     topId + " " + topId,
+			checkFn: requireDuplicateName,
+		},
+		{
+			// v1 matched member names case-insensitively
+			name: "member name with a different case",
+			old:  vmType,
+			new:  `"TYPE": "Ed25519VerificationKey2020"`,
+			checkFn: func(t *testing.T, err error) {
+				require.ErrorContains(t, err, "unknown verification type")
+			},
+		},
+		{
+			name:    "invalid UTF-8",
+			old:     `"https://www.w3.org/ns/did/v1"`,
+			new:     "\"https://www.w3.org/ns/did/v1\xff\"",
+			checkFn: requireSyntacticError,
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			tampered := strings.Replace(ed25519Doc, tc.old, tc.new, 1)
+			require.NotEqual(t, ed25519Doc, tampered, "tampering didn't apply")
+
+			_, err := FromJsonBytes([]byte(tampered), nil)
+			tc.checkFn(t, err)
+
+			_, err = FromJsonReader(strings.NewReader(tampered), nil)
+			tc.checkFn(t, err)
+		})
+	}
+
+	t.Run("trailing data after the document", func(t *testing.T) {
+		_, err := FromJsonReader(strings.NewReader(ed25519Doc+`{"id": "did:key:z6MkhaXgBZDvotDkL5257faiztiGiC2QtKLGpbnnEGta2doK"}`), nil)
+		requireSyntacticError(t, err)
+	})
+}
+
+func requireDuplicateName(t *testing.T, err error) {
+	t.Helper()
+	require.ErrorIs(t, err, jsontext.ErrDuplicateName)
+}
+
+func requireSyntacticError(t *testing.T, err error) {
+	t.Helper()
+	var synErr *jsontext.SyntacticError
+	require.ErrorAs(t, err, &synErr)
 }
 
 const ed25519Doc = `
@@ -244,9 +323,9 @@ const plcDoc = `{
 
 // requireDocEqual compare two DID JSON document but ignore the ordering inside arrays of VerificationMethods
 func requireDocEqual(t *testing.T, expected, actual string) {
-	propsExpected := map[string]json.RawMessage{}
+	propsExpected := map[string]jsontext.Value{}
 	require.NoError(t, json.Unmarshal([]byte(expected), &propsExpected))
-	propsActual := map[string]json.RawMessage{}
+	propsActual := map[string]jsontext.Value{}
 	require.NoError(t, json.Unmarshal([]byte(actual), &propsActual))
 
 	require.Equal(t, len(propsExpected), len(propsActual))

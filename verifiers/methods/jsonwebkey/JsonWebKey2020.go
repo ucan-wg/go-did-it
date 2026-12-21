@@ -1,7 +1,8 @@
 package jsonwebkey
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"time"
@@ -50,10 +51,10 @@ func NewJsonWebKey2020(id string, pubkey crypto.PublicKey, controller did.DID) *
 func NewJsonWebKey2020FromJSON(data []byte, kp *crypto.KeyPolicy) (*JsonWebKey2020, error) {
 	aux := struct {
 		methods.Validity
-		ID           string          `json:"id"`
-		Type         string          `json:"type"`
-		Controller   string          `json:"controller"`
-		PublicKeyJWK json.RawMessage `json:"publicKeyJwk"`
+		ID           string         `json:"id"`
+		Type         string         `json:"type"`
+		Controller   string         `json:"controller"`
+		PublicKeyJWK jsontext.Value `json:"publicKeyJwk"`
 	}{}
 	if err := json.Unmarshal(data, &aux); err != nil {
 		return nil, err
