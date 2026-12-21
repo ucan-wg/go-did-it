@@ -1,3 +1,12 @@
+// Package didkey implements the did:key method.
+//
+// A did:key document has a single key, and the specification lists it for key agreement
+// as well as for signing. Ed25519 keys get an X25519 key agreement method converted from
+// the signing key (see [github.com/ucan-wg/go-did-it/crypto/x25519.PrivateKeyFromEd25519]
+// for the holder's side); other key types list the signing key itself under keyAgreement.
+// Either way, key agreement with a did:key uses its holder's signing key, and neither can
+// be rotated: the DID is the key. Holders who need distinct signing and key agreement keys
+// should use a DID method that can publish both.
 package didkey
 
 import (
