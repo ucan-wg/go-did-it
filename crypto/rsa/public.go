@@ -188,14 +188,15 @@ func (p *PublicKey) VerifyASN1(message, signature []byte, opts ...crypto.Signing
 	}
 
 	hashCode := params.HashOrDefault(defaultSigHash(p.k.N.BitLen()))
-	if hashCode == crypto.PREHASHED {
+	if !supportsHash(hashCode) {
 		return false
 	}
-	hasher := hashCode.New()
-	hasher.Write(message)
-	hash := hasher.Sum(nil)
+	hash, err := hashCode.Digest(message)
+	if err != nil {
+		return false
+	}
 
-	err := rsa.VerifyPKCS1v15(p.k, stdcrypto.Hash(hashCode), hash, signature)
+	err = rsa.VerifyPKCS1v15(p.k, stdcrypto.Hash(hashCode), hash, signature)
 	return err == nil
 }
 

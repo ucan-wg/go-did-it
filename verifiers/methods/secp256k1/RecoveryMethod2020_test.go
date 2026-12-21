@@ -36,7 +36,8 @@ func TestRecoveryMethod2020_EthereumAddressDerivation(t *testing.T) {
 	// vm-3: privateKeyHex -> known ethereumAddress
 	priv := privKeyFromHex(t, "278a5de700e29faae8e40e366ec5012b5ec63d36ec77e8a2417154cc1d25383f")
 	message := []byte("test message")
-	sig := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	sig, err := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	require.NoError(t, err)
 
 	vm := secp256k1vm.NewRecoveryMethod2020FromEthereumAddress(
 		"did:example:123#vm-3",
@@ -54,7 +55,8 @@ func TestRecoveryMethod2020_BlockchainAccountIdDerivation(t *testing.T) {
 	// vm-4: privateKeyHex -> known blockchainAccountId
 	priv := privKeyFromHex(t, "0b622f72d0cb4f6d7eebfb9d97375aec891c9836fcf813310069cfffdc7811d6")
 	message := []byte("test message")
-	sig := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	sig, err := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	require.NoError(t, err)
 
 	vm := secp256k1vm.NewRecoveryMethod2020FromBlockchainAccountId(
 		"did:example:123#vm-4",
@@ -230,19 +232,27 @@ func TestRecoveryMethod2020_VerifyBytes_PublicKeyHex_DefaultHash(t *testing.T) {
 	)
 
 	// default hash (SHA-256) on both sides
-	sig := priv.SignToCompact(message)
+	sig, err := priv.SignToCompact(message)
+	require.NoError(t, err)
 	ok, err := vm.VerifyBytes(message, sig)
 	require.NoError(t, err)
 	require.True(t, ok)
 
+	// An unknown hash must fail verification without panicking.
+	ok, err = vm.VerifyBytes(message, sig, crypto.WithSigningHash(crypto.Hash(999)))
+	require.NoError(t, err)
+	require.False(t, ok)
+
 	// explicit SHA-256 override produces same result
-	sigExplicit := priv.SignToCompact(message, crypto.WithSigningHash(crypto.SHA256))
+	sigExplicit, err := priv.SignToCompact(message, crypto.WithSigningHash(crypto.SHA256))
+	require.NoError(t, err)
 	ok, err = vm.VerifyBytes(message, sigExplicit, crypto.WithSigningHash(crypto.SHA256))
 	require.NoError(t, err)
 	require.True(t, ok)
 
 	// Keccak-256 signed against SHA-256 verifier must fail
-	sigKeccak := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	sigKeccak, err := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	require.NoError(t, err)
 	ok, err = vm.VerifyBytes(message, sigKeccak)
 	require.NoError(t, err)
 	require.False(t, ok)
@@ -259,13 +269,15 @@ func TestRecoveryMethod2020_VerifyBytes_PublicKeyJWK_DefaultHash(t *testing.T) {
 	)
 
 	// default hash (SHA-256) on both sides
-	sig := priv.SignToCompact(message)
+	sig, err := priv.SignToCompact(message)
+	require.NoError(t, err)
 	ok, err := vm.VerifyBytes(message, sig)
 	require.NoError(t, err)
 	require.True(t, ok)
 
 	// Keccak-256 signed against SHA-256 verifier must fail
-	sigKeccak := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	sigKeccak, err := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	require.NoError(t, err)
 	ok, err = vm.VerifyBytes(message, sigKeccak)
 	require.NoError(t, err)
 	require.False(t, ok)
@@ -283,7 +295,8 @@ func TestRecoveryMethod2020_VerifyBytes_EthereumAddress_DefaultHash(t *testing.T
 	)
 
 	// default hash (Keccak-256) on both sides
-	sig := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	sig, err := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	require.NoError(t, err)
 	ok, err := vm.VerifyBytes(message, sig)
 	require.NoError(t, err)
 	require.True(t, ok)
@@ -294,7 +307,8 @@ func TestRecoveryMethod2020_VerifyBytes_EthereumAddress_DefaultHash(t *testing.T
 	require.True(t, ok)
 
 	// SHA-256 signed against Keccak-256 verifier must fail
-	sigSHA256 := priv.SignToCompact(message)
+	sigSHA256, err := priv.SignToCompact(message)
+	require.NoError(t, err)
 	ok, err = vm.VerifyBytes(message, sigSHA256)
 	require.NoError(t, err)
 	require.False(t, ok)
@@ -311,13 +325,15 @@ func TestRecoveryMethod2020_VerifyBytes_BlockchainAccountId_DefaultHash(t *testi
 	)
 
 	// default hash (Keccak-256) on both sides
-	sig := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	sig, err := priv.SignToCompact(message, crypto.WithSigningHash(crypto.KECCAK_256))
+	require.NoError(t, err)
 	ok, err := vm.VerifyBytes(message, sig)
 	require.NoError(t, err)
 	require.True(t, ok)
 
 	// SHA-256 signed against Keccak-256 verifier must fail
-	sigSHA256 := priv.SignToCompact(message)
+	sigSHA256, err := priv.SignToCompact(message)
+	require.NoError(t, err)
 	ok, err = vm.VerifyBytes(message, sigSHA256)
 	require.NoError(t, err)
 	require.False(t, ok)
@@ -330,7 +346,8 @@ func TestRecoveryMethod2020_VerifyBytes_WrongKey(t *testing.T) {
 	require.NoError(t, err)
 
 	vm := secp256k1vm.NewRecoveryMethod2020FromHex("did:example:123#vm-1", pub, didtest.PersonaAlice.DID())
-	sig := otherPriv.SignToCompact([]byte("test message"))
+	sig, err := otherPriv.SignToCompact([]byte("test message"))
+	require.NoError(t, err)
 
 	ok, err := vm.VerifyBytes([]byte("test message"), sig)
 	require.NoError(t, err)

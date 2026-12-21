@@ -43,6 +43,19 @@ func defaultSigHash(keyLen int) crypto.Hash {
 	}
 }
 
+// supportsHash returns true for the hashes that crypto/rsa supports for PKCS#1 v1.5 signatures, if they are
+// linked into the binary. Using the others can panic.
+func supportsHash(hash crypto.Hash) bool {
+	switch hash {
+	case crypto.MD5, crypto.SHA1, crypto.MD5SHA1, crypto.RIPEMD160,
+		crypto.SHA224, crypto.SHA256, crypto.SHA384, crypto.SHA512, crypto.SHA512_224, crypto.SHA512_256,
+		crypto.SHA3_224, crypto.SHA3_256, crypto.SHA3_384, crypto.SHA3_512:
+		return hash.Available()
+	default:
+		return false
+	}
+}
+
 // KeyType returns the crypto.KeyType describing RSA, to be added to a crypto.KeyPolicy.
 //
 // For RSA the accepted modulus sizes are part of the policy. Pass the exact sizes (in bits) to allow,

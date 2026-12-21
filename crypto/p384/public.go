@@ -199,9 +199,10 @@ func (p *PublicKey) verify(params crypto.SigningOpts, message, sigAsn1 []byte) b
 		return false
 	}
 
-	hasher := params.HashOrDefault(crypto.SHA384).New()
-	hasher.Write(message)
-	hash := hasher.Sum(nil)
+	hash, err := params.HashOrDefault(crypto.SHA384).Digest(message)
+	if err != nil {
+		return false
+	}
 
 	return ecdsa.VerifyASN1(p.k, hash, sigAsn1)
 }

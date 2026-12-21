@@ -244,9 +244,11 @@ func (vm RecoveryMethod2020) VerifyBytes(data []byte, sig []byte, opts ...crypto
 
 	defaultHash := vm.defaultHash()
 	params := crypto.CollectSigningOptions(opts)
-	hasher := params.HashOrDefault(defaultHash).New()
-	hasher.Write(data)
-	hash := hasher.Sum(nil)
+	hash, err := params.HashOrDefault(defaultHash).Digest(data)
+	if err != nil {
+		// unknown hash, or refused at runtime (e.g. MD5 in FIPS 140-only mode)
+		return false, nil
+	}
 
 	recovered, err := secp256k1.PublicKeyFromRecovery(sig, hash)
 	if err != nil {

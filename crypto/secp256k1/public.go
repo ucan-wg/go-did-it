@@ -241,9 +241,10 @@ func (p *PublicKey) VerifyBytes(message, signature []byte, opts ...crypto.Signin
 		return false
 	}
 
-	hasher := params.HashOrDefault(crypto.SHA256).New()
-	hasher.Write(message)
-	hash := hasher.Sum(nil)
+	hash, err := params.HashOrDefault(crypto.SHA256).Digest(message)
+	if err != nil {
+		return false
+	}
 
 	var r, s secp256k1.ModNScalar
 	if r.SetByteSlice(signature[:32]) {
@@ -267,9 +268,10 @@ func (p *PublicKey) VerifyASN1(message, signature []byte, opts ...crypto.Signing
 		return false
 	}
 
-	hasher := params.HashOrDefault(crypto.SHA256).New()
-	hasher.Write(message)
-	hash := hasher.Sum(nil)
+	hash, err := params.HashOrDefault(crypto.SHA256).Digest(message)
+	if err != nil {
+		return false
+	}
 
 	sig, err := ecdsa.ParseDERSignature(signature)
 	if err != nil {

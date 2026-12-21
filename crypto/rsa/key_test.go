@@ -26,8 +26,12 @@ var harness2048 = testsuite.TestHarness[*PublicKey, *PrivateKey]{
 	PrivateKeyFromPKCS8PEM:          PrivateKeyFromPKCS8PEM,
 	MultibaseCode:                   MultibaseCode,
 	DefaultHash:                     crypto.SHA256,
-	OtherHashes:                     []crypto.Hash{crypto.SHA384, crypto.SHA512},
-	SupportsPreHashed:               false,
+	// all the hashes accepted by supportsHash, except those not linked into the binary
+	OtherHashes: []crypto.Hash{
+		crypto.MD5, crypto.SHA1, crypto.SHA224, crypto.SHA384, crypto.SHA512, crypto.SHA512_224, crypto.SHA512_256,
+		crypto.SHA3_224, crypto.SHA3_256, crypto.SHA3_384, crypto.SHA3_512,
+	},
+	SupportsPreHashed: false,
 }
 
 var harness3072 = testsuite.TestHarness[*PublicKey, *PrivateKey]{
@@ -407,4 +411,17 @@ func TestWrapPublicKeyCopiesKey(t *testing.T) {
 	require.Equal(t, 2048, wrapped.(*PublicKey).Unwrap().N.BitLen(), "wrapped key must not follow the caller's mutation")
 	require.True(t, kp.Accepts(wrapped), "a key the policy accepted must stay accepted")
 	require.True(t, wrapped.Equal(pub))
+}
+
+func TestUnsupportedHash(t *testing.T) {
+	pub, priv, err := GenerateKeyPair(2048)
+	require.NoError(t, err)
+	for _, hash := range []crypto.Hash{
+		crypto.KECCAK_256, // unknown to crypto/rsa
+		crypto.RIPEMD160,  // known, but not linked into the binary
+	} {
+		_, err = priv.SignToASN1([]byte("message"), crypto.WithSigningHash(hash))
+		require.Error(t, err)
+		require.False(t, pub.VerifyASN1([]byte("message"), nil, crypto.WithSigningHash(hash)))
+	}
 }

@@ -106,7 +106,8 @@ func TestSignToCompact(t *testing.T) {
 			require.NoError(t, err)
 
 			for _, msg := range messages {
-				sig := priv.SignToCompact(msg, crypto.WithSigningHash(hash))
+				sig, err := priv.SignToCompact(msg, crypto.WithSigningHash(hash))
+				require.NoError(t, err)
 				require.Len(t, sig, 65, "compact signature must be 65 bytes")
 				// dcrd encodes the recovery flag as 27+4+bit for compressed keys (31 or 32).
 				require.Contains(t, []byte{31, 32}, sig[0], "recovery flag must be 31 or 32")
@@ -127,6 +128,13 @@ func TestSignToCompact(t *testing.T) {
 			}
 		})
 	}
+
+	t.Run("hash not linked into the binary", func(t *testing.T) {
+		_, priv, err := GenerateKeyPair()
+		require.NoError(t, err)
+		_, err = priv.SignToCompact([]byte("hello"), crypto.WithSigningHash(crypto.RIPEMD160))
+		require.Error(t, err)
+	})
 }
 
 func TestPublicKeyFromCompactRecovery(t *testing.T) {
