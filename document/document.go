@@ -1,7 +1,8 @@
 package document
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -31,17 +32,17 @@ type Document struct {
 }
 
 type aux struct {
-	Context              []string          `json:"@context"`
-	Id                   string            `json:"id"`
-	AlsoKnownAs          []string          `json:"alsoKnownAs,omitempty"`
-	Controllers          json.RawMessage   `json:"controllers,omitempty"`
-	VerificationMethods  []json.RawMessage `json:"verificationMethod,omitempty"`
-	Authentication       []json.RawMessage `json:"authentication,omitempty"`
-	Assertion            []json.RawMessage `json:"assertionMethod,omitempty"`
-	KeyAgreement         []json.RawMessage `json:"keyAgreement,omitempty"`
-	CapabilityInvocation []json.RawMessage `json:"capabilityInvocation,omitempty"`
-	CapabilityDelegation []json.RawMessage `json:"capabilityDelegation,omitempty"`
-	Services             did.Services      `json:"service,omitempty"`
+	Context              []string         `json:"@context"`
+	Id                   string           `json:"id"`
+	AlsoKnownAs          []string         `json:"alsoKnownAs,omitempty"`
+	Controllers          jsontext.Value   `json:"controllers,omitempty"`
+	VerificationMethods  []jsontext.Value `json:"verificationMethod,omitempty"`
+	Authentication       []jsontext.Value `json:"authentication,omitempty"`
+	Assertion            []jsontext.Value `json:"assertionMethod,omitempty"`
+	KeyAgreement         []jsontext.Value `json:"keyAgreement,omitempty"`
+	CapabilityInvocation []jsontext.Value `json:"capabilityInvocation,omitempty"`
+	CapabilityDelegation []jsontext.Value `json:"capabilityDelegation,omitempty"`
+	Services             did.Services     `json:"service,omitempty"`
 }
 
 // FromJsonReader decodes an arbitrary Json DID Document into a usable did.Document.
@@ -51,7 +52,7 @@ func FromJsonReader(reader io.Reader, kp *crypto.KeyPolicy) (*Document, error) {
 	reader = io.LimitReader(reader, 1<<20)
 
 	var aux aux
-	err := json.NewDecoder(reader).Decode(&aux)
+	err := json.UnmarshalRead(reader, &aux)
 	if err != nil {
 		return nil, err
 	}
@@ -157,7 +158,7 @@ func fromAux(aux *aux, kp *crypto.KeyPolicy) (*Document, error) {
 	return &res, nil
 }
 
-func resolveVerificationMethods[T did.VerificationMethod](doc *Document, msgs []json.RawMessage, kp *crypto.KeyPolicy) ([]T, error) {
+func resolveVerificationMethods[T did.VerificationMethod](doc *Document, msgs []jsontext.Value, kp *crypto.KeyPolicy) ([]T, error) {
 	res := make([]T, len(msgs))
 	for i, auth := range msgs {
 		var s string
@@ -217,7 +218,7 @@ func (d Document) MarshalJSON() ([]byte, error) {
 	}
 
 	// verificationMethods
-	data.VerificationMethods = make([]json.RawMessage, len(d.verificationMethods))
+	data.VerificationMethods = make([]jsontext.Value, len(d.verificationMethods))
 	i := 0
 	for _, method := range d.verificationMethods {
 		data.VerificationMethods[i], err = json.Marshal(method)
@@ -260,9 +261,9 @@ func (d Document) MarshalJSON() ([]byte, error) {
 	return json.Marshal(data)
 }
 
-func marshalMethods[T did.VerificationMethod](d *Document, methods []T) ([]json.RawMessage, error) {
+func marshalMethods[T did.VerificationMethod](d *Document, methods []T) ([]jsontext.Value, error) {
 	var err error
-	res := make([]json.RawMessage, len(methods))
+	res := make([]jsontext.Value, len(methods))
 	for i, method := range methods {
 		if _, ok := d.verificationMethods[method.ID()]; ok {
 			res[i], err = json.Marshal(method.ID())

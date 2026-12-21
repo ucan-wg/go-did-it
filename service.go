@@ -1,7 +1,8 @@
 package did
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 )
 
@@ -78,14 +79,15 @@ func (s Service) MarshalJSON() ([]byte, error) {
 		aux.Endpoint = s.Endpoints
 	}
 
-	return json.Marshal(aux)
+	// json/v2 doesn't sort map keys by default: keep MapEndpoint output stable.
+	return json.Marshal(aux, json.Deterministic(true))
 }
 
 func (s *Service) UnmarshalJSON(bytes []byte) error {
 	var aux struct {
-		Id       string          `json:"id"`
-		Type     json.RawMessage `json:"type"`
-		Endpoint json.RawMessage `json:"serviceEndpoint"`
+		Id       string         `json:"id"`
+		Type     jsontext.Value `json:"type"`
+		Endpoint jsontext.Value `json:"serviceEndpoint"`
 	}
 
 	err := json.Unmarshal(bytes, &aux)
@@ -136,7 +138,7 @@ type StrEndpoint string
 
 type MapEndpoint map[string]any
 
-func unmarshalSingleOrArray[T any](data json.RawMessage) ([]T, error) {
+func unmarshalSingleOrArray[T any](data jsontext.Value) ([]T, error) {
 	if data == nil {
 		return nil, nil
 	}

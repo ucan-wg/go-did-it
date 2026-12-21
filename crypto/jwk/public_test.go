@@ -1,7 +1,8 @@
 package jwk
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -107,5 +108,60 @@ func TestPublicJwkRoundtrip(t *testing.T) {
 			require.NoError(t, err)
 			require.JSONEq(t, tc.in, string(bytes))
 		})
+	}
+}
+
+func TestJwkRejectDuplicateParams(t *testing.T) {
+	const x = `"x": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"`
+	const d = `"d": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAU"`
+
+	// duplicates repeat the same value, so only the duplicate itself can be rejected
+	for _, tc := range []struct {
+		name string
+		in   string
+	}{
+		{name: "public", in: `{"kty": "OKP", "crv": "Ed25519", "crv": "Ed25519", ` + x + `}`},
+		{name: "public escaped name", in: `{"kty": "OKP", "crv": "Ed25519", "cr\u0076": "Ed25519", ` + x + `}`},
+		{name: "private", in: `{"kty": "OKP", "crv": "Ed25519", ` + x + `, ` + d + `, ` + d + `}`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := PublicFromJSON([]byte(tc.in), nil)
+			require.ErrorIs(t, err, jsontext.ErrDuplicateName)
+
+			_, err = PrivateFromJSON([]byte(tc.in), nil)
+			require.ErrorIs(t, err, jsontext.ErrDuplicateName)
+		})
+	}
+}
+
+// json/v2 doesn't sort map keys by default, unlike encoding/json (v1).
+func TestJwkDeterministicOutput(t *testing.T) {
+	pub, err := PublicFromJSON([]byte(`{
+		"x": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8",
+		"use": "sig",
+		"kty": "OKP",
+		"kid": "key-1",
+		"crv": "Ed25519"
+	}`), nil)
+	require.NoError(t, err)
+
+	priv, err := PrivateFromJSON([]byte(`{
+		"x": "_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8",
+		"use": "sig",
+		"kty": "OKP",
+		"kid": "key-1",
+		"d": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAU",
+		"crv": "Ed25519"
+	}`), nil)
+	require.NoError(t, err)
+
+	for range 20 {
+		b, err := json.Marshal(pub)
+		require.NoError(t, err)
+		require.Equal(t, `{"crv":"Ed25519","kid":"key-1","kty":"OKP","use":"sig","x":"_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"}`, string(b))
+
+		b, err = json.Marshal(priv)
+		require.NoError(t, err)
+		require.Equal(t, `{"crv":"Ed25519","d":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAU","kid":"key-1","kty":"OKP","use":"sig","x":"_eT7oDCtAC98L31MMx9J0T-w7HR-zuvsY08f9MvKne8"}`, string(b))
 	}
 }

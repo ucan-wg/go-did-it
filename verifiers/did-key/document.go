@@ -1,7 +1,7 @@
 package didkey
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"net/url"
 
 	"github.com/ucan-wg/go-did-it"

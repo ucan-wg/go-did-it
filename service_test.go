@@ -1,7 +1,7 @@
 package did
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -103,5 +103,27 @@ func TestServicesJsonRountrip(t *testing.T) {
 			require.NoError(t, err)
 			require.JSONEq(t, tc.input, string(rt))
 		})
+	}
+}
+
+// json/v2 doesn't sort map keys by default, unlike encoding/json (v1).
+func TestServiceDeterministicOutput(t *testing.T) {
+	s := Service{
+		Id:    "did:example:123#foo",
+		Types: []string{"LinkedDomains"},
+		Endpoints: []any{MapEndpoint{
+			"origins": []any{"https://foo.example.com"},
+			"oidc":    "https://foo.example.com/oidc",
+			"inbox":   "https://foo.example.com/inbox",
+			"auth":    "https://foo.example.com/auth",
+			"nested":  map[string]any{"z": "1", "a": "2", "m": "3"},
+		}},
+	}
+	const expected = `{"id":"did:example:123#foo","type":"LinkedDomains","serviceEndpoint":{"auth":"https://foo.example.com/auth","inbox":"https://foo.example.com/inbox","nested":{"a":"2","m":"3","z":"1"},"oidc":"https://foo.example.com/oidc","origins":["https://foo.example.com"]}}`
+
+	for range 20 {
+		b, err := json.Marshal(s)
+		require.NoError(t, err)
+		require.Equal(t, expected, string(b))
 	}
 }

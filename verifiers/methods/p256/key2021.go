@@ -1,7 +1,7 @@
 package p256vm
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"time"

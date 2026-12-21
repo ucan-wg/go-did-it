@@ -1,6 +1,6 @@
 package jwk
 
-import "encoding/json"
+import "encoding/json/v2"
 
 // Specification:
 // - https://www.rfc-editor.org/rfc/rfc7517#section-5 (JWK Set)
