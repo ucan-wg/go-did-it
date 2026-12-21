@@ -35,6 +35,14 @@ func PrivateKeyFromBytes(b []byte) (*PrivateKey, error) {
 // It errors if the slice is not the right size.
 //
 // This function is based on the algorithm described in https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm#name-curve25519
+//
+// The result is not an independent key: it is the same secret scalar that ed25519 signs with,
+// so using it for key agreement reuses the signing key. Compromising either use compromises both,
+// and the two cannot be rotated separately. This exists so that the holder of an ed25519 did:key
+// can use the X25519 key agreement method that did:key derives from it. Joint security is
+// analysed for ed25519 with an X25519-based KEM such as HPKE (https://eprint.iacr.org/2021/509),
+// not for arbitrary protocols. Where a distinct key agreement key can be published, generate
+// a separate X25519 key instead.
 func PrivateKeyFromEd25519(priv ed25519.PrivateKey) (*PrivateKey, error) {
 	// get the 32-byte seed (first half of the private key)
 	seed := priv.Seed()

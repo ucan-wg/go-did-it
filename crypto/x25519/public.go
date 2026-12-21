@@ -46,6 +46,9 @@ func WrapPublicKey(key any) (*PublicKey, bool, error) {
 // It errors if the slice is not the right size.
 //
 // This function is based on the algorithm described in https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm#name-curve25519
+//
+// The holder can only use the result through [PrivateKeyFromEd25519], which reuses their signing key;
+// see there for the implications.
 func PublicKeyFromEd25519(pub ed25519.PublicKey) (*PublicKey, error) {
 	// Conversion formula is u = (1 + y) / (1 - y) (mod p)
 	// See https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm#name-ecdh-with-montgomery-coordi
