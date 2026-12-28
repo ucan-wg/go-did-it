@@ -37,11 +37,12 @@ func (opts *ResolutionOpts) HasVerificationMethodHint(hint string) bool {
 	return false
 }
 
+// HttpClient returns the client given with WithHttpClient, or the default client described there.
 func (opts *ResolutionOpts) HttpClient() HttpClient {
 	if opts.client != nil {
 		return opts.client
 	}
-	return http.DefaultClient
+	return defaultHttpClient
 }
 
 func CollectResolutionOpts(opts []ResolutionOption) ResolutionOpts {
@@ -93,7 +94,19 @@ type HttpClient interface {
 	Do(req *http.Request) (*http.Response, error)
 }
 
-// WithHttpClient provides an HttpClient to be used during resolution.
+// WithHttpClient provides an HttpClient to be used during resolution, instead of the default one.
+//
+// The default client has a 10s timeout and uses the proxy configured in the environment, if any.
+// It follows HTTPS redirects but refuses a downgrade to HTTP. On js/wasm it disables redirects
+// because the Fetch API handles them internally.
+//
+// As a DID can name any host, the client refuses direct connections to non-public addresses
+// (loopback, private networks, cloud metadata services...), including after a redirect.
+// This address check is unavailable on wasm and Plan 9. For proxied requests, the proxy
+// must enforce its own address restrictions.
+//
+// The given client replaces all of that, including the address restriction. It is then up to the
+// caller to provide equivalent protections when resolving untrusted DIDs.
 func WithHttpClient(client HttpClient) ResolutionOption {
 	return func(opts *ResolutionOpts) {
 		opts.client = client
