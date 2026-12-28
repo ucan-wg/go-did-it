@@ -2,7 +2,7 @@ package ed25519vm_test
 
 import (
 	"encoding/hex"
-	"encoding/json"
+	"encoding/json/v2"
 	"testing"
 
 	"github.com/stretchr/testify/require"

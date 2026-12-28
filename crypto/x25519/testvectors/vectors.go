@@ -5,7 +5,7 @@ package testvectors
 
 import (
 	_ "embed"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 )
 

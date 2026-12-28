@@ -2,7 +2,8 @@ package didplcctl
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -42,7 +43,7 @@ type fakeEntry struct {
 	cid       string
 	createdAt time.Time
 	nullified bool
-	body      json.RawMessage
+	body      jsontext.Value
 	prepared  *operation
 }
 
@@ -106,7 +107,7 @@ func (fr *fakeRegistry) handle(w http.ResponseWriter, r *http.Request) {
 
 func writeJSON(w http.ResponseWriter, v any) {
 	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(v)
+	_ = json.MarshalWrite(w, v)
 }
 
 // canonical returns the entries still in the canonical history, in order.
@@ -209,7 +210,7 @@ func (fr *fakeRegistry) accept(didStr string, body []byte) (int, string) {
 // have to be an array or an object: null is rejected, which is what catches a Go nil map
 // or slice marshalled straight to the wire.
 func strictSchema(body []byte) error {
-	var m map[string]json.RawMessage
+	var m map[string]jsontext.Value
 	if err := json.Unmarshal(body, &m); err != nil {
 		return err
 	}
@@ -249,7 +250,7 @@ func strictSchema(body []byte) error {
 	return nil
 }
 
-func requireJSONPrefix(m map[string]json.RawMessage, key string, want byte) error {
+func requireJSONPrefix(m map[string]jsontext.Value, key string, want byte) error {
 	raw, ok := m[key]
 	if !ok {
 		return fmt.Errorf("missing %q", key)
