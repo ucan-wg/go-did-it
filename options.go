@@ -42,7 +42,7 @@ func (opts *ResolutionOpts) HttpClient() HttpClient {
 	if opts.client != nil {
 		return opts.client
 	}
-	return defaultHttpClient
+	return defaultResolutionClient
 }
 
 func CollectResolutionOpts(opts []ResolutionOption) ResolutionOpts {
