@@ -5,10 +5,12 @@ import (
 	"context"
 	"encoding/json/jsontext"
 	"encoding/json/v2"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"net/url"
+	"runtime"
 	"strconv"
 	"time"
 
@@ -22,6 +24,29 @@ import (
 
 // DefaultRegistry is the canonical PLC registry URL.
 const DefaultRegistry = didplc.DefaultRegistry
+
+// A submission that times out may still have been accepted by the registry.
+const defaultHttpTimeout = 60 * time.Second
+
+// defaultHttpClient is used unless the caller gives its own with WithHttpClient.
+var defaultHttpClient = &http.Client{
+	Timeout: defaultHttpTimeout,
+	CheckRedirect: func(req *http.Request, via []*http.Request) error {
+		if via[0].Method != http.MethodGet {
+			// Don't send an operation to another endpoint, see submit. The redirect response
+			// is returned as is, and reported as a RegistryError.
+			return http.ErrUseLastResponse
+		}
+		if via[len(via)-1].URL.Scheme == "https" && req.URL.Scheme != "https" {
+			return errors.New("refusing to redirect from HTTPS to an insecure URL")
+		}
+		// same as the net/http default
+		if len(via) >= 10 {
+			return errors.New("stopped after 10 redirects")
+		}
+		return nil
+	},
+}
 
 // Registry is a client for the did:plc HTTP registry, and the one place this package is
 // configured: the endpoint to talk to, how much of a history to verify, and which key
@@ -51,7 +76,7 @@ type Registry struct {
 func NewRegistry(opts ...Option) *Registry {
 	r := &Registry{
 		url:        DefaultRegistry,
-		httpClient: http.DefaultClient,
+		httpClient: defaultHttpClient,
 		codec: codec{
 			// The specification allows only these two algorithms for rotation keys.
 			rotationPolicy: crypto.NewKeyPolicy(secp256k1.KeyType(), p256.KeyType()),
@@ -105,6 +130,9 @@ func (r *Registry) Create(ctx context.Context, signer Signer, state State) (*Con
 const maxResponseBytes = 8 << 20
 
 // submit POSTs an operation to the registry (POST /:did).
+//
+// A redirect is an error: a 200 from another URL, such as a login page, doesn't mean that the
+// registry accepted the operation.
 func (r *Registry) submit(ctx context.Context, didStr string, body []byte) error {
 	u, err := url.JoinPath(r.url, didStr)
 	if err != nil {
@@ -124,7 +152,23 @@ func (r *Registry) submit(ctx context.Context, didStr string, body []byte) error
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		return registryError(resp)
 	}
+	if followedRedirect(resp, u) {
+		return errors.New("registry request was redirected, the operation may not have been registered")
+	}
 	return nil
+}
+
+// followedRedirect checks for redirects followed by a custom client or by Fetch on js/wasm.
+func followedRedirect(resp *http.Response, originalURL string) bool {
+	if resp.Request == nil {
+		return false
+	}
+	// Request.Response is the redirect that led to this request, if any.
+	if resp.Request.Response != nil {
+		return true
+	}
+	// Fetch only exposes the final URL.
+	return runtime.GOOS == "js" && resp.Request.URL != nil && resp.Request.URL.String() != originalURL
 }
 
 // fetch GETs r.url joined with segments, and returns the body.
@@ -216,7 +260,7 @@ func (r *Registry) fetchAuditLog(ctx context.Context, didStr string) (chain, err
 // RegistryError is a non-2xx response from the registry.
 type RegistryError struct {
 	StatusCode int
-	// Body is the response body, truncated.
+	// Body is the response body, truncated. It may contain sensitive redirect URLs.
 	Body string
 	// RetryAfter is the delay requested by a Retry-After header, or zero if the registry
 	// did not send one. The canonical registry rate-limits both reads and writes.
@@ -224,6 +268,10 @@ type RegistryError struct {
 }
 
 func (e *RegistryError) Error() string {
+	// Redirect bodies often repeat the full Location URL.
+	if e.StatusCode/100 == 3 {
+		return fmt.Sprintf("registry returned HTTP %d (redirect), check the registry URL", e.StatusCode)
+	}
 	if e.RetryAfter > 0 {
 		return fmt.Sprintf("registry returned HTTP %d (retry after %s): %s", e.StatusCode, e.RetryAfter, e.Body)
 	}
