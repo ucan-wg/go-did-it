@@ -13,7 +13,16 @@ func WithURL(url string) Option {
 	return func(r *Registry) { r.url = url }
 }
 
-// WithHttpClient sets the HTTP client used for registry requests.
+// WithHttpClient sets the HTTP client used for registry requests, instead of the default one.
+//
+// The default client has a 60s timeout per request. It refuses redirects when submitting an
+// operation and follows them when reading, except from HTTPS to HTTP.
+//
+// On js/wasm, Fetch handles redirects internally. It can resend an operation or follow a
+// redirect back to the original URL undetected. Reading a response body can outlast the timeout.
+//
+// A custom client replaces these defaults and must refuse POST redirects. A redirect target
+// can report success without registering the operation. Detection after the fact is best effort.
 func WithHttpClient(client did.HttpClient) Option {
 	return func(r *Registry) { r.httpClient = client }
 }

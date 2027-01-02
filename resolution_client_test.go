@@ -68,33 +68,33 @@ func TestIsPublicAddr(t *testing.T) {
 	require.False(t, isPublicAddr(netip.Addr{}))
 }
 
-func TestDefaultHttpClient(t *testing.T) {
+func TestDefaultResolutionClient(t *testing.T) {
 	opts := CollectResolutionOpts(nil)
-	require.Same(t, defaultHttpClient, opts.HttpClient())
-	require.Equal(t, defaultHttpTimeout, defaultHttpClient.Timeout)
+	require.Same(t, defaultResolutionClient, opts.HttpClient())
+	require.Equal(t, defaultResolutionTimeout, defaultResolutionClient.Timeout)
 
 	custom := &http.Client{}
 	opts = CollectResolutionOpts([]ResolutionOption{WithHttpClient(custom)})
 	require.Same(t, custom, opts.HttpClient())
 }
 
-func TestHttpClientRedirectPolicy(t *testing.T) {
+func TestResolutionClientRedirectPolicy(t *testing.T) {
 	secure := httptest.NewRequest(http.MethodGet, "https://example.com/did.json", nil)
 	insecure := httptest.NewRequest(http.MethodGet, "http://example.org/did.json", nil)
 	via := []*http.Request{secure}
-	check := defaultHttpClient.CheckRedirect
+	check := defaultResolutionClient.CheckRedirect
 
 	require.NoError(t, check(secure, via))
 	require.ErrorContains(t, check(insecure, via), "refusing to redirect from HTTPS")
 	require.ErrorContains(t, check(secure, slices.Repeat(via, 10)), "stopped after 10 redirects")
 }
 
-func TestHttpClientRefusesNonPublicAddress(t *testing.T) {
+func TestResolutionClientRefusesNonPublicAddress(t *testing.T) {
 	srv, conns := newCountingServer(t, ok)
 	_, port, err := net.SplitHostPort(srv.Listener.Addr().String())
 	require.NoError(t, err)
 
-	client := newHttpClient(noProxy, refuseNonPublicAddress)
+	client := newResolutionClient(noProxy, refuseNonPublicAddress)
 
 	for _, host := range []string{
 		"127.0.0.1",
@@ -110,7 +110,7 @@ func TestHttpClientRefusesNonPublicAddress(t *testing.T) {
 	require.Zero(t, conns.Load())
 }
 
-func TestHttpClientRedirects(t *testing.T) {
+func TestResolutionClientRedirects(t *testing.T) {
 	target, targetConns := newCountingServer(t, ok)
 	origin, originConns := newCountingServer(t, func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, target.URL, http.StatusFound)
@@ -129,14 +129,14 @@ func TestHttpClientRedirects(t *testing.T) {
 	}
 
 	t.Run("to a non-public address", func(t *testing.T) {
-		_, err := newHttpClient(noProxy, allowing(origin)).Get(origin.URL)
+		_, err := newResolutionClient(noProxy, allowing(origin)).Get(origin.URL)
 		require.ErrorContains(t, err, "refusing to connect to non-public address")
 		require.EqualValues(t, 1, originConns.Load())
 		require.Zero(t, targetConns.Load())
 	})
 
 	t.Run("to a public address", func(t *testing.T) {
-		res, err := newHttpClient(noProxy, allowing(origin, target)).Get(origin.URL)
+		res, err := newResolutionClient(noProxy, allowing(origin, target)).Get(origin.URL)
 		require.NoError(t, err)
 		defer res.Body.Close()
 		require.Equal(t, http.StatusOK, res.StatusCode)
@@ -144,7 +144,7 @@ func TestHttpClientRedirects(t *testing.T) {
 	})
 }
 
-func TestHttpClientProxy(t *testing.T) {
+func TestResolutionClientProxy(t *testing.T) {
 	target, targetConns := newCountingServer(t, ok)
 	proxy, proxyConns := newCountingServer(t, func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Host == "redirect.example.com" {
@@ -157,7 +157,7 @@ func TestHttpClientProxy(t *testing.T) {
 	require.NoError(t, err)
 
 	// similar to NO_PROXY: only example.com goes through the proxy
-	client := newHttpClient(func(req *http.Request) (*url.URL, error) {
+	client := newResolutionClient(func(req *http.Request) (*url.URL, error) {
 		if strings.HasSuffix(req.URL.Hostname(), "example.com") {
 			return proxyURL, nil
 		}

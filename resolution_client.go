@@ -12,21 +12,21 @@ import (
 	"time"
 )
 
-// defaultHttpTimeout bounds a whole resolution request: connection, redirects and reading the body.
-const defaultHttpTimeout = 10 * time.Second
+// defaultResolutionTimeout bounds a whole resolution request: connection, redirects and reading the body.
+const defaultResolutionTimeout = 10 * time.Second
 
-// defaultHttpClient is used for resolution unless the caller gives its own with WithHttpClient.
+// defaultResolutionClient is used for resolution unless the caller gives its own with WithHttpClient.
 //
 // A DID to resolve is often untrusted and can name any host. See WithHttpClient for the
 // address and redirect restrictions, including the exceptions for proxies, wasm and Plan 9.
-var defaultHttpClient = newHttpClient(http.ProxyFromEnvironment, refuseNonPublicAddress)
+var defaultResolutionClient = newResolutionClient(http.ProxyFromEnvironment, refuseNonPublicAddress)
 
 type proxyFunc func(*http.Request) (*url.URL, error)
 type dialControlFunc func(network, address string, c syscall.RawConn) error
 
-func newHttpClient(proxy proxyFunc, control dialControlFunc) *http.Client {
+func newResolutionClient(proxy proxyFunc, control dialControlFunc) *http.Client {
 	return &http.Client{
-		Timeout: defaultHttpTimeout,
+		Timeout: defaultResolutionTimeout,
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
 			// Keep the entire resolution over TLS, including redirects to public addresses.
 			// See https://w3c-ccg.github.io/did-method-web/#in-transit-security.

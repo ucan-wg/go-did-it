@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -630,4 +631,118 @@ func TestParseRetryAfter(t *testing.T) {
 	assert.Equal(t, time.Duration(0), parseRetryAfter("not a value"))
 	future := parseRetryAfter(time.Now().Add(time.Hour).UTC().Format(http.TimeFormat))
 	assert.Greater(t, future, 55*time.Minute)
+}
+
+// A followed redirect can end on a page that answers 200 without registering anything.
+func TestSubmitRefusesRedirects(t *testing.T) {
+	for _, code := range []int{
+		http.StatusMovedPermanently, http.StatusFound, http.StatusSeeOther, // POST becomes GET
+		http.StatusTemporaryRedirect, http.StatusPermanentRedirect, // POST is preserved
+	} {
+		t.Run(fmt.Sprint(code), func(t *testing.T) {
+			var targetHits atomic.Int32
+			target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				targetHits.Add(1)
+				w.WriteHeader(http.StatusOK)
+			}))
+			t.Cleanup(target.Close)
+			location := target.URL + "/login?token=secret#private"
+			origin := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				w.Header().Set("Location", location)
+				w.WriteHeader(code)
+				fmt.Fprint(w, location) // some gateways echo the redirect URL in the body
+			}))
+			t.Cleanup(origin.Close)
+
+			pub, priv := genSecp256k1(t)
+			state := State{RotationKeys: []crypto.PublicKey{pub}}
+
+			ctrl, err := NewRegistry(WithURL(origin.URL)).Create(t.Context(), priv, state)
+			require.Nil(t, ctrl)
+			var regErr *RegistryError
+			require.ErrorAs(t, err, &regErr)
+			require.Equal(t, code, regErr.StatusCode)
+			require.Equal(t, location, regErr.Body)
+			require.ErrorContains(t, err, "check the registry URL")
+			require.NotContains(t, err.Error(), target.URL)
+			require.Zero(t, targetHits.Load())
+
+			// a custom client may follow the redirect
+			ctrl, err = NewRegistry(WithURL(origin.URL), WithHttpClient(&http.Client{})).Create(t.Context(), priv, state)
+			require.Nil(t, ctrl)
+			require.ErrorContains(t, err, "request was redirected")
+			require.NotContains(t, err.Error(), target.URL)
+			require.EqualValues(t, 1, targetHits.Load())
+		})
+	}
+}
+
+func TestUpdateAndTombstoneRefuseRedirects(t *testing.T) {
+	fr, reg := newFakeRegistry(t)
+	pub, priv := genSecp256k1(t)
+	didStr := createDID(t, reg, pub, priv).DidStr()
+
+	// reads reach the registry, writes are redirected
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodPost {
+			http.Redirect(w, r, "/login", http.StatusFound)
+			return
+		}
+		fr.handle(w, r)
+	}))
+	t.Cleanup(srv.Close)
+	ctrl, err := NewRegistry(WithURL(srv.URL)).Controller(didStr)
+	require.NoError(t, err)
+
+	var regErr *RegistryError
+	err = ctrl.Update(t.Context(), priv, func(state State) (State, error) {
+		state.AlsoKnownAs = nil
+		return state, nil
+	})
+	require.ErrorAs(t, err, &regErr)
+	require.Equal(t, http.StatusFound, regErr.StatusCode)
+
+	err = ctrl.Tombstone(t.Context(), priv)
+	require.ErrorAs(t, err, &regErr)
+	require.Equal(t, http.StatusFound, regErr.StatusCode)
+}
+
+func TestReadsFollowRedirects(t *testing.T) {
+	_, reg := newFakeRegistry(t)
+	pub, priv := genSecp256k1(t)
+	didStr := createDID(t, reg, pub, priv).DidStr()
+
+	moved := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, reg.url+r.URL.Path, http.StatusMovedPermanently)
+	}))
+	t.Cleanup(moved.Close)
+	ctrl, err := NewRegistry(WithURL(moved.URL)).Controller(didStr)
+	require.NoError(t, err)
+	_, err = ctrl.Head(t.Context())
+	require.NoError(t, err)
+
+	loop := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, r.URL.Path, http.StatusFound)
+	}))
+	t.Cleanup(loop.Close)
+	ctrl, err = NewRegistry(WithURL(loop.URL)).Controller(didStr)
+	require.NoError(t, err)
+	_, err = ctrl.Head(t.Context())
+	require.ErrorContains(t, err, "stopped after 10 redirects")
+}
+
+func TestReadsRefuseInsecureRedirect(t *testing.T) {
+	secure := httptest.NewRequest(http.MethodGet, "https://example.com/log", nil)
+	insecure := httptest.NewRequest(http.MethodGet, "http://example.com/log", nil)
+
+	check := defaultHttpClient.CheckRedirect
+	require.NoError(t, check(secure, []*http.Request{secure}))
+	require.NoError(t, check(secure, []*http.Request{insecure}))
+	require.NoError(t, check(insecure, []*http.Request{insecure})) // e.g. a local registry
+	require.ErrorContains(t, check(insecure, []*http.Request{secure}), "refusing to redirect from HTTPS")
+}
+
+func TestDefaultHttpClientTimeout(t *testing.T) {
+	require.Same(t, defaultHttpClient, NewRegistry().httpClient)
+	require.Equal(t, defaultHttpTimeout, defaultHttpClient.Timeout)
 }
