@@ -1,8 +1,10 @@
 package ed25519
 
 import (
+	"bytes"
 	"crypto/ed25519"
 	"crypto/rand"
+	"fmt"
 
 	"github.com/ucan-wg/go-did-it/crypto"
 )
@@ -45,7 +47,15 @@ func KeyType() crypto.KeyType {
 			return crypto.ToPub(PublicKeyFromBytes(params["x"]))
 		},
 		DecodeJwkPrivate: func(params map[string][]byte) (crypto.PrivateKey, error) {
-			return crypto.ToPriv(PrivateKeyFromSeed(params["d"]))
+			priv, err := PrivateKeyFromSeed(params["d"])
+			if err != nil {
+				return nil, err
+			}
+			// RFC 8037 requires "x", but tolerate its absence.
+			if x, ok := params["x"]; ok && !bytes.Equal(x, priv.Public().(PublicKey).k) {
+				return nil, fmt.Errorf("invalid ed25519 private key: public key mismatch")
+			}
+			return priv, nil
 		},
 	}
 }

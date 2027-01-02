@@ -72,10 +72,7 @@ func PublicKeyFromX509DER(bytes []byte) (PublicKey, error) {
 	if !ok {
 		return PublicKey{}, fmt.Errorf("invalid ed25519 public key type")
 	}
-	if len(ed25519Pub) != PublicKeyBytesSize {
-		return PublicKey{}, fmt.Errorf("invalid ed25519 public key size")
-	}
-	return PublicKey{k: ed25519Pub}, nil
+	return PublicKeyFromBytes(ed25519Pub)
 }
 
 // PublicKeyFromX509PEM decodes an X.509 PEM (string) encoded public key.
