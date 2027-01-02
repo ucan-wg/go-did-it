@@ -1,12 +1,14 @@
 package document
 
 import (
+	"bytes"
 	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
 	"net/url"
+	"strings"
 
 	"github.com/ucan-wg/go-did-it"
 	"github.com/ucan-wg/go-did-it/crypto"
@@ -119,10 +121,12 @@ func fromAux(aux *aux, kp *crypto.KeyPolicy) (*Document, error) {
 		return nil, fmt.Errorf("invalid controllers")
 	}
 
+	decoder := methodDecoder{docId: aux.Id, kp: kp, definitions: map[string]did.VerificationMethod{}}
+
 	// verificationMethods
 	res.verificationMethods = map[string]did.VerificationMethod{}
 	for _, m := range aux.VerificationMethods {
-		vm, err := verifications.UnmarshalJSON(m, kp)
+		vm, err := decoder.decode(m)
 		if err != nil {
 			return nil, fmt.Errorf("invalid verificationMethods: %w", err)
 		}
@@ -130,31 +134,31 @@ func fromAux(aux *aux, kp *crypto.KeyPolicy) (*Document, error) {
 	}
 
 	// authentication
-	res.authentication, err = resolveVerificationMethods[did.VerificationMethodSignature](&res, aux.Authentication, kp)
+	res.authentication, err = resolveVerificationMethods[did.VerificationMethodSignature](&res, aux.Authentication, decoder)
 	if err != nil {
 		return nil, fmt.Errorf("invalid authentication: %w", err)
 	}
 
 	// assertion
-	res.assertion, err = resolveVerificationMethods[did.VerificationMethodSignature](&res, aux.Assertion, kp)
+	res.assertion, err = resolveVerificationMethods[did.VerificationMethodSignature](&res, aux.Assertion, decoder)
 	if err != nil {
 		return nil, fmt.Errorf("invalid assertion: %w", err)
 	}
 
 	// keyAgreement
-	res.keyAgreement, err = resolveVerificationMethods[did.VerificationMethodKeyAgreement](&res, aux.KeyAgreement, kp)
+	res.keyAgreement, err = resolveVerificationMethods[did.VerificationMethodKeyAgreement](&res, aux.KeyAgreement, decoder)
 	if err != nil {
 		return nil, fmt.Errorf("invalid keyAgreement: %w", err)
 	}
 
 	// capabilityInvocation
-	res.capabilityInvocation, err = resolveVerificationMethods[did.VerificationMethodSignature](&res, aux.CapabilityInvocation, kp)
+	res.capabilityInvocation, err = resolveVerificationMethods[did.VerificationMethodSignature](&res, aux.CapabilityInvocation, decoder)
 	if err != nil {
 		return nil, fmt.Errorf("invalid capabilityInvocation: %w", err)
 	}
 
 	// capabilityDelegation
-	res.capabilityDelegation, err = resolveVerificationMethods[did.VerificationMethodSignature](&res, aux.CapabilityDelegation, kp)
+	res.capabilityDelegation, err = resolveVerificationMethods[did.VerificationMethodSignature](&res, aux.CapabilityDelegation, decoder)
 	if err != nil {
 		return nil, fmt.Errorf("invalid capabilityDelegation: %w", err)
 	}
@@ -162,7 +166,69 @@ func fromAux(aux *aux, kp *crypto.KeyPolicy) (*Document, error) {
 	return &res, nil
 }
 
-func resolveVerificationMethods[T did.VerificationMethod](doc *Document, msgs []jsontext.Value, kp *crypto.KeyPolicy) ([]T, error) {
+// methodDecoder decodes the verification methods of a document, and makes sure that an ID always designates
+// the same method. Otherwise, which key is used would depend on how the method is looked up, and would change
+// when a Document is encoded and decoded again.
+type methodDecoder struct {
+	docId       string
+	kp          *crypto.KeyPolicy
+	definitions map[string]did.VerificationMethod
+}
+
+// decode accepts a method defined multiple times (e.g. embedded in two relationships) only if all
+// the definitions decode to the same method.
+func (d methodDecoder) decode(data jsontext.Value) (did.VerificationMethod, error) {
+	vm, err := verifications.UnmarshalJSON(data, d.kp)
+	if err != nil {
+		return nil, err
+	}
+
+	// Use the fragment for both spellings of a local ID, so a long document ID
+	// isn't copied for every method. See https://www.w3.org/TR/did-1.1/#relative-did-urls.
+	id := vm.ID()
+	if fragment, ok := strings.CutPrefix(id, d.docId); ok && strings.HasPrefix(fragment, "#") {
+		id = fragment
+	}
+
+	if previous, seen := d.definitions[id]; seen {
+		previousFields, err := methodFields(previous)
+		if err != nil {
+			return nil, err
+		}
+		fields, err := methodFields(vm)
+		if err != nil {
+			return nil, err
+		}
+		if !bytes.Equal(previousFields, fields) {
+			if strings.HasPrefix(id, "#") {
+				id = d.docId + id
+			}
+			return nil, fmt.Errorf("conflicting definitions for the verification method %q", id)
+		}
+	}
+	// Keep the latest definition so each occurrence is encoded at most twice.
+	d.definitions[id] = vm
+	return vm, nil
+}
+
+// methodFields returns the decoded method's fields in a stable order, excluding
+// the ID since we already matched it against the other definition.
+func methodFields(vm did.VerificationMethod) (jsontext.Value, error) {
+	encoded, err := json.Marshal(vm, jsontext.ReorderRawObjects(true))
+	if err != nil {
+		return nil, err
+	}
+	var def struct {
+		ID     string         `json:"id"`
+		Fields jsontext.Value `json:",embed"`
+	}
+	if err := json.Unmarshal(encoded, &def); err != nil {
+		return nil, err
+	}
+	return def.Fields, nil
+}
+
+func resolveVerificationMethods[T did.VerificationMethod](doc *Document, msgs []jsontext.Value, decoder methodDecoder) ([]T, error) {
 	res := make([]T, len(msgs))
 	for i, auth := range msgs {
 		var s string
@@ -183,7 +249,7 @@ func resolveVerificationMethods[T did.VerificationMethod](doc *Document, msgs []
 			continue
 		}
 
-		vm, err := verifications.UnmarshalJSON(auth, kp)
+		vm, err := decoder.decode(auth)
 		if err == nil {
 			// we have a complete verification method
 			vms, ok := vm.(T)

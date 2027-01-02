@@ -1,6 +1,7 @@
 package document
 
 import (
+	"bytes"
 	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"fmt"
@@ -14,6 +15,7 @@ import (
 	"github.com/ucan-wg/go-did-it"
 	"github.com/ucan-wg/go-did-it/crypto"
 	_ "github.com/ucan-wg/go-did-it/crypto/all"
+	"github.com/ucan-wg/go-did-it/crypto/ed25519"
 	"github.com/ucan-wg/go-did-it/crypto/p256"
 	"github.com/ucan-wg/go-did-it/didtest"
 	_ "github.com/ucan-wg/go-did-it/verifiers/did-key"
@@ -373,6 +375,117 @@ func TestEmbeddedDeadlineRoundTrip(t *testing.T) {
 	reparsed, err := FromJsonBytes(encoded, nil)
 	require.NoError(t, err)
 	requireRevoked(reparsed)
+}
+
+// An ID must always designate the same method, otherwise the accepted key could change after a round trip.
+func TestRepeatedMethodID(t *testing.T) {
+	method := func(id string, persona didtest.Persona, extra string) string {
+		return fmt.Sprintf(`{"id":%q, "controller":"did:example:123", "type":"Multikey", "publicKeyMultibase":%q%s}`,
+			id, persona.PubKey().ToPublicKeyMultibase(), extra)
+	}
+	alice := method("#key", didtest.PersonaAlice, "")
+	absolute := method("did:example:123#key", didtest.PersonaAlice, "")
+	bob := method("#key", didtest.PersonaBob, "")
+
+	for _, tc := range []struct {
+		name string
+		body string
+	}{
+		{"both top-level", `"verificationMethod":[` + alice + `,` + bob + `]`},
+		{"top-level and embedded", `"verificationMethod":[` + alice + `], "authentication":[` + bob + `]`},
+		{"embedded in two relationships", `"authentication":[` + alice + `], "assertionMethod":[` + bob + `]`},
+		{"revoked only once", `"verificationMethod":[` + alice + `], "authentication":[` +
+			method("#key", didtest.PersonaAlice, `, "revoked":"2024-01-01T00:00:00Z"`) + `]`},
+		{"relative and absolute ID", `"verificationMethod":[` + alice + `], "authentication":[` +
+			method("did:example:123#key", didtest.PersonaBob, "") + `]`},
+		{"absolute and revoked relative ID", `"verificationMethod":[` + absolute + `], "authentication":[` +
+			method("#key", didtest.PersonaAlice, `, "revoked":"2024-01-01T00:00:00Z"`) + `]`},
+		{"third definition differs", `"verificationMethod":[` + alice + `], "authentication":[` + absolute + `], "assertionMethod":[` + bob + `]`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := FromJsonBytes([]byte(`{"id":"did:example:123", `+tc.body+`}`), nil)
+			require.ErrorContains(t, err, `conflicting definitions for the verification method "did:example:123#key"`)
+		})
+	}
+
+	for _, tc := range []struct {
+		name     string
+		topLevel string
+		embedded string
+	}{
+		{"relative ID first", "#key", "did:example:123#key"},
+		{"absolute ID first", "did:example:123#key", "#key"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			data := `{"id":"did:example:123", "verificationMethod":[` + method(tc.topLevel, didtest.PersonaAlice, "") +
+				`], "authentication":[` + method(tc.embedded, didtest.PersonaAlice, "") + `]}`
+			doc, err := FromJsonBytes([]byte(data), nil)
+			require.NoError(t, err)
+			encoded, err := json.Marshal(doc)
+			require.NoError(t, err)
+			reparsed, err := FromJsonReader(bytes.NewReader(encoded), nil)
+			require.NoError(t, err)
+			for _, doc := range []*Document{doc, reparsed} {
+				require.Contains(t, doc.VerificationMethods(), tc.topLevel)
+				require.Len(t, doc.Authentication(), 1)
+				require.Equal(t, tc.embedded, doc.Authentication()[0].ID())
+			}
+		})
+	}
+
+	t.Run("another DID with the same fragment", func(t *testing.T) {
+		other := method("did:example:1234#key", didtest.PersonaBob, "")
+		_, err := FromJsonBytes([]byte(`{"id":"did:example:123", "verificationMethod":[`+alice+`,`+other+`]}`), nil)
+		require.NoError(t, err)
+	})
+
+	t.Run("identical definitions", func(t *testing.T) {
+		// same definition as alice, with the members in another order and an ignored one
+		reordered := fmt.Sprintf(`{"publicKeyMultibase":%q, "type":"Multikey", "controller":"did:example:123", "id":"#key", "ignored":1}`,
+			didtest.PersonaAlice.PubKey().ToPublicKeyMultibase())
+		doc, err := FromJsonBytes([]byte(`{"id":"did:example:123",
+			"verificationMethod":[`+alice+`], "authentication":[`+reordered+`], "assertionMethod":[`+alice+`]}`), nil)
+		require.NoError(t, err)
+		encoded, err := json.Marshal(doc)
+		require.NoError(t, err)
+		reparsed, err := FromJsonBytes(encoded, nil)
+		require.NoError(t, err)
+
+		msg := []byte("message")
+		sig, err := didtest.PersonaAlice.PrivKey().SignToBytes(msg)
+		require.NoError(t, err)
+		for _, doc := range []*Document{doc, reparsed} {
+			ok, _ := did.TryAllVerifyBytes(doc.Authentication(), msg, sig)
+			require.True(t, ok)
+			ok, _ = did.TryAllVerifyBytes(doc.Assertion(), msg, sig)
+			require.True(t, ok)
+		}
+	})
+}
+
+func TestUniqueMethodDoesNotRequireEncoding(t *testing.T) {
+	// This key supports verification but doesn't expose JwkParams for serialization.
+	type verifyingKey struct{ crypto.PublicKeySigningBytes }
+	kt := ed25519.KeyType()
+	kt.DecodeJwkPublic = func(params map[string][]byte) (crypto.PublicKey, error) {
+		pub, err := ed25519.PublicKeyFromBytes(params["x"])
+		if err != nil {
+			return nil, err
+		}
+		return verifyingKey{pub}, nil
+	}
+
+	alice := didtest.PersonaAlice
+	method, err := json.Marshal(jsonwebkey.NewJsonWebKey2020("#key", alice.PubKey(), alice.DID()))
+	require.NoError(t, err)
+	data := `{"id":"did:example:123", "verificationMethod":[` + string(method) + `], "authentication":["#key"]}`
+	doc, err := FromJsonBytes([]byte(data), crypto.NewKeyPolicy(kt))
+	require.NoError(t, err)
+	msg := []byte("message")
+	sig, err := alice.PrivKey().SignToBytes(msg)
+	require.NoError(t, err)
+	ok, _ := did.TryAllVerifyBytes(doc.Authentication(), msg, sig)
+	require.True(t, ok)
 }
 
 func TestRelationshipExpiration(t *testing.T) {
