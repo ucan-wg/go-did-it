@@ -12,10 +12,16 @@ var _ did.Document = &document{}
 type document struct {
 	id          string
 	alsoKnownAs []*url.URL
-	signatures  []did.VerificationMethodSignature
+	methods     []did.VerificationMethodSignature
 	services    did.Services
+
+	// signing is used for all the relationships except key agreement
+	signing      []did.VerificationMethodSignature
+	keyAgreement []did.VerificationMethodKeyAgreement
 }
 
+// MarshalJSON matches the document served by the PLC directory. It has no verification relationships,
+// as those are our interpretation, see DidPlc.Document. They are lost when parsing the JSON back.
 func (d document) MarshalJSON() ([]byte, error) {
 	akas := make([]string, len(d.alsoKnownAs))
 	for i, aka := range d.alsoKnownAs {
@@ -33,16 +39,16 @@ func (d document) MarshalJSON() ([]byte, error) {
 		Context:            d.Context(),
 		ID:                 d.id,
 		AlsoKnownAs:        akas,
-		VerificationMethod: d.signatures,
+		VerificationMethod: d.methods,
 		Services:           d.services,
 	})
 }
 
 func (d document) Context() []string {
-	res := make([]string, 0, 1+len(d.signatures))
+	res := make([]string, 0, 1+len(d.methods))
 	res = append(res, did.JsonLdContext)
 loop:
-	for _, method := range d.signatures {
+	for _, method := range d.methods {
 		for _, item := range res {
 			if method.JsonLdContext() == item {
 				continue loop
@@ -67,30 +73,30 @@ func (d document) AlsoKnownAs() []*url.URL {
 
 func (d document) VerificationMethods() map[string]did.VerificationMethod {
 	res := make(map[string]did.VerificationMethod)
-	for _, signature := range d.signatures {
-		res[signature.ID()] = signature
+	for _, method := range d.methods {
+		res[method.ID()] = method
 	}
 	return res
 }
 
 func (d document) Authentication() []did.VerificationMethodSignature {
-	return d.signatures
+	return d.signing
 }
 
 func (d document) Assertion() []did.VerificationMethodSignature {
-	return d.signatures
+	return d.signing
 }
 
 func (d document) KeyAgreement() []did.VerificationMethodKeyAgreement {
-	return nil
+	return d.keyAgreement
 }
 
 func (d document) CapabilityInvocation() []did.VerificationMethodSignature {
-	return d.signatures
+	return d.signing
 }
 
 func (d document) CapabilityDelegation() []did.VerificationMethodSignature {
-	return d.signatures
+	return d.signing
 }
 
 func (d document) Services() did.Services {

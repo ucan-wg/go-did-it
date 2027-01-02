@@ -117,7 +117,7 @@ func (d DidPlc) Document(opts ...did.ResolutionOption) (did.Document, error) {
 	doc := &document{
 		id:          aux.Did,
 		alsoKnownAs: make([]*url.URL, len(aux.AlsoKnownAs)),
-		signatures:  make([]did.VerificationMethodSignature, 0, len(aux.VerificationMethods)),
+		methods:     make([]did.VerificationMethodSignature, 0, len(aux.VerificationMethods)),
 		services:    make(did.Services, 0, len(aux.Services)),
 	}
 
@@ -131,7 +131,7 @@ func (d DidPlc) Document(opts ...did.ResolutionOption) (did.Document, error) {
 	for vmName, data := range aux.VerificationMethods {
 		// decode the did:key. It's a similar handling as in the did:key implementation, but:
 		// - the VM identifier is different
-		// - did:plc doesn't seem to care about key agreement VM
+		// - the verification relationships are decided below
 		const keyPrefix = "did:key:"
 
 		if !strings.HasPrefix(data, keyPrefix) {
@@ -156,46 +156,66 @@ func (d DidPlc) Document(opts ...did.ResolutionOption) (did.Document, error) {
 		case ed25519.PublicKey:
 			switch {
 			case params.HasVerificationMethodHint(jsonwebkey.Type):
-				doc.signatures = append(doc.signatures, jsonwebkey.NewJsonWebKey2020(vmId, pub, d))
+				doc.methods = append(doc.methods, jsonwebkey.NewJsonWebKey2020(vmId, pub, d))
 			case params.HasVerificationMethodHint(multikey.Type):
-				doc.signatures = append(doc.signatures, multikey.NewMultiKey(vmId, pub, d))
+				doc.methods = append(doc.methods, multikey.NewMultiKey(vmId, pub, d))
 			default:
 				if params.HasVerificationMethodHint(ed25519vm.Type2018) {
-					doc.signatures = append(doc.signatures, ed25519vm.NewVerificationKey2018(vmId, pub, d))
+					doc.methods = append(doc.methods, ed25519vm.NewVerificationKey2018(vmId, pub, d))
 				} else {
-					doc.signatures = append(doc.signatures, ed25519vm.NewVerificationKey2020(vmId, pub, d))
+					doc.methods = append(doc.methods, ed25519vm.NewVerificationKey2020(vmId, pub, d))
 				}
 			}
 		case *p256.PublicKey:
 			switch {
 			case params.HasVerificationMethodHint(jsonwebkey.Type):
-				doc.signatures = append(doc.signatures, jsonwebkey.NewJsonWebKey2020(vmId, pub, d))
+				doc.methods = append(doc.methods, jsonwebkey.NewJsonWebKey2020(vmId, pub, d))
 			case params.HasVerificationMethodHint(p256vm.Type2021):
-				doc.signatures = append(doc.signatures, p256vm.NewKey2021(vmId, pub, d))
+				doc.methods = append(doc.methods, p256vm.NewKey2021(vmId, pub, d))
 			default:
-				doc.signatures = append(doc.signatures, multikey.NewMultiKey(vmId, pub, d))
+				doc.methods = append(doc.methods, multikey.NewMultiKey(vmId, pub, d))
 			}
 
 		case *secp256k1.PublicKey:
 			switch {
 			case params.HasVerificationMethodHint(jsonwebkey.Type):
-				doc.signatures = append(doc.signatures, jsonwebkey.NewJsonWebKey2020(vmId, pub, d))
+				doc.methods = append(doc.methods, jsonwebkey.NewJsonWebKey2020(vmId, pub, d))
 			case params.HasVerificationMethodHint(secp256k1vm.TypeVerification2019):
-				doc.signatures = append(doc.signatures, secp256k1vm.NewVerificationKey2019(vmId, pub, d))
+				doc.methods = append(doc.methods, secp256k1vm.NewVerificationKey2019(vmId, pub, d))
 			default:
-				doc.signatures = append(doc.signatures, multikey.NewMultiKey(vmId, pub, d))
+				doc.methods = append(doc.methods, multikey.NewMultiKey(vmId, pub, d))
 			}
 
 		case *p384.PublicKey, *p521.PublicKey, *rsa.PublicKey:
 			switch {
 			case params.HasVerificationMethodHint(jsonwebkey.Type):
-				doc.signatures = append(doc.signatures, jsonwebkey.NewJsonWebKey2020(vmId, pub, d))
+				doc.methods = append(doc.methods, jsonwebkey.NewJsonWebKey2020(vmId, pub, d))
 			default:
-				doc.signatures = append(doc.signatures, multikey.NewMultiKey(vmId, pub, d))
+				doc.methods = append(doc.methods, multikey.NewMultiKey(vmId, pub, d))
 			}
 
 		default:
 			return nil, fmt.Errorf("unsupported public key: %T", pub)
+		}
+	}
+
+	// PLC publishes named keys without saying what they are for. We choose the verification relationships
+	// from the names defined by atproto (https://atproto.com/specs/did#did-documents):
+	// - "atproto" signs on behalf of the account. atproto only uses it for authentication and assertion.
+	//   We also allow capability invocation and delegation, so that atproto accounts can issue capability
+	//   tokens (e.g. UCAN). Note that this key is usually held by the account's hosting server (PDS).
+	// - "atproto_kem" is for key agreement only, even though a P-256 key is able to sign.
+	// - any other key has no relationship, as its purpose is unknown. It's still available by ID with
+	//   VerificationMethods.
+	// The algorithm is not considered: which ones to accept is up to the caller's crypto.KeyPolicy.
+	for _, method := range doc.methods {
+		switch method.ID() {
+		case doc.id + "#atproto":
+			doc.signing = append(doc.signing, method)
+		case doc.id + "#atproto_kem":
+			if m, ok := method.(did.VerificationMethodKeyAgreement); ok {
+				doc.keyAgreement = append(doc.keyAgreement, m)
+			}
 		}
 	}
 
