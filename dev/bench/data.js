@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798884200181,
+  "lastUpdate": 1798887485560,
   "repoUrl": "https://github.com/ucan-wg/go-did-it",
   "entries": {
     "Go Benchmark": [
@@ -31752,6 +31752,3534 @@ window.BENCHMARK_DATA = {
             "value": 1,
             "unit": "allocs/op",
             "extra": "23199 times\n4 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "batolettre@gmail.com",
+            "name": "Michael Muré",
+            "username": "MichaelMure"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "acf14784bf6fcf6fe52cd2b6af81871ef157a503",
+          "message": "Merge pull request #12 from ucan-wg/plc-methods\n\nverifiers/plc: redefine verification methods's purposes in the DID sense",
+          "timestamp": "2027-01-02T11:53:49+01:00",
+          "tree_id": "7e33bbd90f9d49033223ddaf752997411ace1a43",
+          "url": "https://github.com/ucan-wg/go-did-it/commit/acf14784bf6fcf6fe52cd2b6af81871ef157a503"
+        },
+        "date": 1798887484840,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkHasValidDIDSyntax (github.com/ucan-wg/go-did-it)",
+            "value": 102.6,
+            "unit": "ns/op\t      64 B/op\t       1 allocs/op",
+            "extra": "9836568 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHasValidDIDSyntax (github.com/ucan-wg/go-did-it) - ns/op",
+            "value": 102.6,
+            "unit": "ns/op",
+            "extra": "9836568 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHasValidDIDSyntax (github.com/ucan-wg/go-did-it) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "9836568 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHasValidDIDSyntax (github.com/ucan-wg/go-did-it) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "9836568 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHasValidDidUrlSyntax (github.com/ucan-wg/go-did-it)",
+            "value": 289.4,
+            "unit": "ns/op\t     208 B/op\t       3 allocs/op",
+            "extra": "4119606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHasValidDidUrlSyntax (github.com/ucan-wg/go-did-it) - ns/op",
+            "value": 289.4,
+            "unit": "ns/op",
+            "extra": "4119606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHasValidDidUrlSyntax (github.com/ucan-wg/go-did-it) - B/op",
+            "value": 208,
+            "unit": "B/op",
+            "extra": "4119606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkHasValidDidUrlSyntax (github.com/ucan-wg/go-did-it) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "4119606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 13293,
+            "unit": "ns/op\t      96 B/op\t       2 allocs/op",
+            "extra": "90114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 13293,
+            "unit": "ns/op",
+            "extra": "90114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "90114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "90114 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 13.37,
+            "unit": "ns/op\t      32 B/op\t       1 allocs/op",
+            "extra": "93036338 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 13.37,
+            "unit": "ns/op",
+            "extra": "93036338 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 32,
+            "unit": "B/op",
+            "extra": "93036338 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "93036338 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 16.59,
+            "unit": "ns/op\t      32 B/op\t       1 allocs/op",
+            "extra": "70786470 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 16.59,
+            "unit": "ns/op",
+            "extra": "70786470 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 32,
+            "unit": "B/op",
+            "extra": "70786470 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "70786470 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 18.07,
+            "unit": "ns/op\t      64 B/op\t       1 allocs/op",
+            "extra": "67624465 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 18.07,
+            "unit": "ns/op",
+            "extra": "67624465 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "67624465 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "67624465 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 21.16,
+            "unit": "ns/op\t      64 B/op\t       1 allocs/op",
+            "extra": "55197606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 21.16,
+            "unit": "ns/op",
+            "extra": "55197606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 64,
+            "unit": "B/op",
+            "extra": "55197606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "55197606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 914,
+            "unit": "ns/op\t     656 B/op\t      17 allocs/op",
+            "extra": "1317272 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 914,
+            "unit": "ns/op",
+            "extra": "1317272 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 656,
+            "unit": "B/op",
+            "extra": "1317272 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 17,
+            "unit": "allocs/op",
+            "extra": "1317272 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 520.4,
+            "unit": "ns/op\t     240 B/op\t       4 allocs/op",
+            "extra": "2246764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 520.4,
+            "unit": "ns/op",
+            "extra": "2246764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 240,
+            "unit": "B/op",
+            "extra": "2246764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 4,
+            "unit": "allocs/op",
+            "extra": "2246764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 1195,
+            "unit": "ns/op\t     936 B/op\t      25 allocs/op",
+            "extra": "923090 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 1195,
+            "unit": "ns/op",
+            "extra": "923090 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 936,
+            "unit": "B/op",
+            "extra": "923090 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 25,
+            "unit": "allocs/op",
+            "extra": "923090 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 14021,
+            "unit": "ns/op\t     400 B/op\t       9 allocs/op",
+            "extra": "84795 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 14021,
+            "unit": "ns/op",
+            "extra": "84795 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 400,
+            "unit": "B/op",
+            "extra": "84795 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "84795 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 1409,
+            "unit": "ns/op\t    2304 B/op\t      25 allocs/op",
+            "extra": "819874 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 1409,
+            "unit": "ns/op",
+            "extra": "819874 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 2304,
+            "unit": "B/op",
+            "extra": "819874 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 25,
+            "unit": "allocs/op",
+            "extra": "819874 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 972.3,
+            "unit": "ns/op\t     528 B/op\t       9 allocs/op",
+            "extra": "1236440 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 972.3,
+            "unit": "ns/op",
+            "extra": "1236440 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 528,
+            "unit": "B/op",
+            "extra": "1236440 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 9,
+            "unit": "allocs/op",
+            "extra": "1236440 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 1701,
+            "unit": "ns/op\t    2600 B/op\t      33 allocs/op",
+            "extra": "683853 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 1701,
+            "unit": "ns/op",
+            "extra": "683853 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 2600,
+            "unit": "B/op",
+            "extra": "683853 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 33,
+            "unit": "allocs/op",
+            "extra": "683853 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 14505,
+            "unit": "ns/op\t     688 B/op\t      14 allocs/op",
+            "extra": "80678 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 14505,
+            "unit": "ns/op",
+            "extra": "80678 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 688,
+            "unit": "B/op",
+            "extra": "80678 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 14,
+            "unit": "allocs/op",
+            "extra": "80678 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 16559,
+            "unit": "ns/op\t     152 B/op\t       3 allocs/op",
+            "extra": "72276 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 16559,
+            "unit": "ns/op",
+            "extra": "72276 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 152,
+            "unit": "B/op",
+            "extra": "72276 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "72276 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 38840,
+            "unit": "ns/op\t      88 B/op\t       2 allocs/op",
+            "extra": "31116 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 38840,
+            "unit": "ns/op",
+            "extra": "31116 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 88,
+            "unit": "B/op",
+            "extra": "31116 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "31116 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 39369,
+            "unit": "ns/op\t      96 B/op\t       3 allocs/op",
+            "extra": "31350 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 39369,
+            "unit": "ns/op",
+            "extra": "31350 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 96,
+            "unit": "B/op",
+            "extra": "31350 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "31350 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 16649,
+            "unit": "ns/op\t     272 B/op\t       6 allocs/op",
+            "extra": "71750 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 16649,
+            "unit": "ns/op",
+            "extra": "71750 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 272,
+            "unit": "B/op",
+            "extra": "71750 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 6,
+            "unit": "allocs/op",
+            "extra": "71750 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/ed25519)",
+            "value": 38847,
+            "unit": "ns/op\t      88 B/op\t       2 allocs/op",
+            "extra": "30810 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - ns/op",
+            "value": 38847,
+            "unit": "ns/op",
+            "extra": "30810 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - B/op",
+            "value": 88,
+            "unit": "B/op",
+            "extra": "30810 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/ed25519) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "30810 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 12190,
+            "unit": "ns/op\t    1000 B/op\t      18 allocs/op",
+            "extra": "97388 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 12190,
+            "unit": "ns/op",
+            "extra": "97388 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 1000,
+            "unit": "B/op",
+            "extra": "97388 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 18,
+            "unit": "allocs/op",
+            "extra": "97388 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 232,
+            "unit": "ns/op\t     224 B/op\t       3 allocs/op",
+            "extra": "5078964 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 232,
+            "unit": "ns/op",
+            "extra": "5078964 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 224,
+            "unit": "B/op",
+            "extra": "5078964 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "5078964 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 6650,
+            "unit": "ns/op\t     408 B/op\t       8 allocs/op",
+            "extra": "176434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 6650,
+            "unit": "ns/op",
+            "extra": "176434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 408,
+            "unit": "B/op",
+            "extra": "176434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 8,
+            "unit": "allocs/op",
+            "extra": "176434 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 33.02,
+            "unit": "ns/op\t      32 B/op\t       1 allocs/op",
+            "extra": "35279872 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 33.02,
+            "unit": "ns/op",
+            "extra": "35279872 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 32,
+            "unit": "B/op",
+            "extra": "35279872 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "35279872 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 11681,
+            "unit": "ns/op\t     520 B/op\t      10 allocs/op",
+            "extra": "102135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 11681,
+            "unit": "ns/op",
+            "extra": "102135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 520,
+            "unit": "B/op",
+            "extra": "102135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 10,
+            "unit": "allocs/op",
+            "extra": "102135 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 1373,
+            "unit": "ns/op\t    1064 B/op\t      25 allocs/op",
+            "extra": "828538 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 1373,
+            "unit": "ns/op",
+            "extra": "828538 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 1064,
+            "unit": "B/op",
+            "extra": "828538 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 25,
+            "unit": "allocs/op",
+            "extra": "828538 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 882.4,
+            "unit": "ns/op\t     704 B/op\t      12 allocs/op",
+            "extra": "1361113 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 882.4,
+            "unit": "ns/op",
+            "extra": "1361113 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 704,
+            "unit": "B/op",
+            "extra": "1361113 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "1361113 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 2836,
+            "unit": "ns/op\t    2016 B/op\t      48 allocs/op",
+            "extra": "412498 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 2836,
+            "unit": "ns/op",
+            "extra": "412498 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 2016,
+            "unit": "B/op",
+            "extra": "412498 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 48,
+            "unit": "allocs/op",
+            "extra": "412498 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 13623,
+            "unit": "ns/op\t    1440 B/op\t      29 allocs/op",
+            "extra": "87868 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 13623,
+            "unit": "ns/op",
+            "extra": "87868 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 1440,
+            "unit": "B/op",
+            "extra": "87868 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 29,
+            "unit": "allocs/op",
+            "extra": "87868 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 2045,
+            "unit": "ns/op\t    3032 B/op\t      34 allocs/op",
+            "extra": "572931 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 2045,
+            "unit": "ns/op",
+            "extra": "572931 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 3032,
+            "unit": "B/op",
+            "extra": "572931 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 34,
+            "unit": "allocs/op",
+            "extra": "572931 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 1515,
+            "unit": "ns/op\t    1104 B/op\t      17 allocs/op",
+            "extra": "748315 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 1515,
+            "unit": "ns/op",
+            "extra": "748315 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 1104,
+            "unit": "B/op",
+            "extra": "748315 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 17,
+            "unit": "allocs/op",
+            "extra": "748315 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 3621,
+            "unit": "ns/op\t    4064 B/op\t      57 allocs/op",
+            "extra": "329060 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 3621,
+            "unit": "ns/op",
+            "extra": "329060 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 4064,
+            "unit": "B/op",
+            "extra": "329060 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 57,
+            "unit": "allocs/op",
+            "extra": "329060 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 14520,
+            "unit": "ns/op\t    1952 B/op\t      34 allocs/op",
+            "extra": "82410 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 14520,
+            "unit": "ns/op",
+            "extra": "82410 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 1952,
+            "unit": "B/op",
+            "extra": "82410 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 34,
+            "unit": "allocs/op",
+            "extra": "82410 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 28139,
+            "unit": "ns/op\t    6551 B/op\t      67 allocs/op",
+            "extra": "42548 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 28139,
+            "unit": "ns/op",
+            "extra": "42548 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 6551,
+            "unit": "B/op",
+            "extra": "42548 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 67,
+            "unit": "allocs/op",
+            "extra": "42548 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 62268,
+            "unit": "ns/op\t    1232 B/op\t      20 allocs/op",
+            "extra": "19244 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 62268,
+            "unit": "ns/op",
+            "extra": "19244 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 1232,
+            "unit": "B/op",
+            "extra": "19244 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 20,
+            "unit": "allocs/op",
+            "extra": "19244 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 62326,
+            "unit": "ns/op\t    1240 B/op\t      21 allocs/op",
+            "extra": "19242 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 62326,
+            "unit": "ns/op",
+            "extra": "19242 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 1240,
+            "unit": "B/op",
+            "extra": "19242 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 21,
+            "unit": "allocs/op",
+            "extra": "19242 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 28527,
+            "unit": "ns/op\t    7000 B/op\t      75 allocs/op",
+            "extra": "41956 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 28527,
+            "unit": "ns/op",
+            "extra": "41956 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 7000,
+            "unit": "B/op",
+            "extra": "41956 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 75,
+            "unit": "allocs/op",
+            "extra": "41956 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 62055,
+            "unit": "ns/op\t     792 B/op\t      13 allocs/op",
+            "extra": "19303 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 62055,
+            "unit": "ns/op",
+            "extra": "19303 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 792,
+            "unit": "B/op",
+            "extra": "19303 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "19303 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p256)",
+            "value": 58386,
+            "unit": "ns/op\t    1232 B/op\t      18 allocs/op",
+            "extra": "20540 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p256) - ns/op",
+            "value": 58386,
+            "unit": "ns/op",
+            "extra": "20540 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p256) - B/op",
+            "value": 1232,
+            "unit": "B/op",
+            "extra": "20540 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p256) - allocs/op",
+            "value": 18,
+            "unit": "allocs/op",
+            "extra": "20540 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 100307,
+            "unit": "ns/op\t    1200 B/op\t      21 allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 100307,
+            "unit": "ns/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 1200,
+            "unit": "B/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 21,
+            "unit": "allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 671.5,
+            "unit": "ns/op\t     344 B/op\t       6 allocs/op",
+            "extra": "1786680 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 671.5,
+            "unit": "ns/op",
+            "extra": "1786680 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 344,
+            "unit": "B/op",
+            "extra": "1786680 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 6,
+            "unit": "allocs/op",
+            "extra": "1786680 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 30085,
+            "unit": "ns/op\t     544 B/op\t      11 allocs/op",
+            "extra": "39792 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 30085,
+            "unit": "ns/op",
+            "extra": "39792 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 544,
+            "unit": "B/op",
+            "extra": "39792 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "39792 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 44.6,
+            "unit": "ns/op\t      48 B/op\t       1 allocs/op",
+            "extra": "26296640 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 44.6,
+            "unit": "ns/op",
+            "extra": "26296640 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 48,
+            "unit": "B/op",
+            "extra": "26296640 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "26296640 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 99635,
+            "unit": "ns/op\t     672 B/op\t      13 allocs/op",
+            "extra": "12015 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 99635,
+            "unit": "ns/op",
+            "extra": "12015 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 672,
+            "unit": "B/op",
+            "extra": "12015 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "12015 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 1825,
+            "unit": "ns/op\t    1192 B/op\t      28 allocs/op",
+            "extra": "629248 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 1825,
+            "unit": "ns/op",
+            "extra": "629248 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 1192,
+            "unit": "B/op",
+            "extra": "629248 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "629248 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 1282,
+            "unit": "ns/op\t     776 B/op\t      15 allocs/op",
+            "extra": "881012 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 1282,
+            "unit": "ns/op",
+            "extra": "881012 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 776,
+            "unit": "B/op",
+            "extra": "881012 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "881012 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 3443,
+            "unit": "ns/op\t    2240 B/op\t      51 allocs/op",
+            "extra": "341875 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 3443,
+            "unit": "ns/op",
+            "extra": "341875 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 2240,
+            "unit": "B/op",
+            "extra": "341875 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 51,
+            "unit": "allocs/op",
+            "extra": "341875 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 102236,
+            "unit": "ns/op\t    1728 B/op\t      35 allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 102236,
+            "unit": "ns/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 1728,
+            "unit": "B/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 35,
+            "unit": "allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 2561,
+            "unit": "ns/op\t    3192 B/op\t      37 allocs/op",
+            "extra": "459934 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 2561,
+            "unit": "ns/op",
+            "extra": "459934 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 3192,
+            "unit": "B/op",
+            "extra": "459934 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 37,
+            "unit": "allocs/op",
+            "extra": "459934 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 2050,
+            "unit": "ns/op\t    1240 B/op\t      20 allocs/op",
+            "extra": "571426 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 2050,
+            "unit": "ns/op",
+            "extra": "571426 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 1240,
+            "unit": "B/op",
+            "extra": "571426 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 20,
+            "unit": "allocs/op",
+            "extra": "571426 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 4402,
+            "unit": "ns/op\t    4864 B/op\t      61 allocs/op",
+            "extra": "270961 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 4402,
+            "unit": "ns/op",
+            "extra": "270961 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 4864,
+            "unit": "B/op",
+            "extra": "270961 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 61,
+            "unit": "allocs/op",
+            "extra": "270961 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 103419,
+            "unit": "ns/op\t    2352 B/op\t      40 allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 103419,
+            "unit": "ns/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 2352,
+            "unit": "B/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 40,
+            "unit": "allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 159683,
+            "unit": "ns/op\t    6895 B/op\t      69 allocs/op",
+            "extra": "7459 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 159683,
+            "unit": "ns/op",
+            "extra": "7459 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 6895,
+            "unit": "B/op",
+            "extra": "7459 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 69,
+            "unit": "allocs/op",
+            "extra": "7459 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 478893,
+            "unit": "ns/op\t    1656 B/op\t      28 allocs/op",
+            "extra": "2509 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 478893,
+            "unit": "ns/op",
+            "extra": "2509 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 1656,
+            "unit": "B/op",
+            "extra": "2509 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "2509 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 478323,
+            "unit": "ns/op\t    1664 B/op\t      29 allocs/op",
+            "extra": "2508 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 478323,
+            "unit": "ns/op",
+            "extra": "2508 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 1664,
+            "unit": "B/op",
+            "extra": "2508 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 29,
+            "unit": "allocs/op",
+            "extra": "2508 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 160049,
+            "unit": "ns/op\t    7392 B/op\t      77 allocs/op",
+            "extra": "7455 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 160049,
+            "unit": "ns/op",
+            "extra": "7455 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 7392,
+            "unit": "B/op",
+            "extra": "7455 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 77,
+            "unit": "allocs/op",
+            "extra": "7455 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 478093,
+            "unit": "ns/op\t    1168 B/op\t      21 allocs/op",
+            "extra": "2517 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 478093,
+            "unit": "ns/op",
+            "extra": "2517 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 1168,
+            "unit": "B/op",
+            "extra": "2517 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 21,
+            "unit": "allocs/op",
+            "extra": "2517 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p384)",
+            "value": 444114,
+            "unit": "ns/op\t    1728 B/op\t      30 allocs/op",
+            "extra": "2702 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p384) - ns/op",
+            "value": 444114,
+            "unit": "ns/op",
+            "extra": "2702 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p384) - B/op",
+            "value": 1728,
+            "unit": "B/op",
+            "extra": "2702 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p384) - allocs/op",
+            "value": 30,
+            "unit": "allocs/op",
+            "extra": "2702 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 255041,
+            "unit": "ns/op\t    1600 B/op\t      22 allocs/op",
+            "extra": "4670 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 255041,
+            "unit": "ns/op",
+            "extra": "4670 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 1600,
+            "unit": "B/op",
+            "extra": "4670 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 22,
+            "unit": "allocs/op",
+            "extra": "4670 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 1090,
+            "unit": "ns/op\t     488 B/op\t       6 allocs/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 1090,
+            "unit": "ns/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 488,
+            "unit": "B/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 6,
+            "unit": "allocs/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 74811,
+            "unit": "ns/op\t     736 B/op\t      11 allocs/op",
+            "extra": "16017 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 74811,
+            "unit": "ns/op",
+            "extra": "16017 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 736,
+            "unit": "B/op",
+            "extra": "16017 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "16017 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 68.93,
+            "unit": "ns/op\t      80 B/op\t       1 allocs/op",
+            "extra": "17104780 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 68.93,
+            "unit": "ns/op",
+            "extra": "17104780 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 80,
+            "unit": "B/op",
+            "extra": "17104780 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "17104780 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 253875,
+            "unit": "ns/op\t     896 B/op\t      13 allocs/op",
+            "extra": "4730 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 253875,
+            "unit": "ns/op",
+            "extra": "4730 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 896,
+            "unit": "B/op",
+            "extra": "4730 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "4730 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 2269,
+            "unit": "ns/op\t    1352 B/op\t      28 allocs/op",
+            "extra": "505591 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 2269,
+            "unit": "ns/op",
+            "extra": "505591 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 1352,
+            "unit": "B/op",
+            "extra": "505591 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "505591 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 1693,
+            "unit": "ns/op\t     936 B/op\t      15 allocs/op",
+            "extra": "670196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 1693,
+            "unit": "ns/op",
+            "extra": "670196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 936,
+            "unit": "B/op",
+            "extra": "670196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 15,
+            "unit": "allocs/op",
+            "extra": "670196 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 3994,
+            "unit": "ns/op\t    2528 B/op\t      51 allocs/op",
+            "extra": "296750 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 3994,
+            "unit": "ns/op",
+            "extra": "296750 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 2528,
+            "unit": "B/op",
+            "extra": "296750 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 51,
+            "unit": "allocs/op",
+            "extra": "296750 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 257079,
+            "unit": "ns/op\t    2208 B/op\t      35 allocs/op",
+            "extra": "4609 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 257079,
+            "unit": "ns/op",
+            "extra": "4609 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 2208,
+            "unit": "B/op",
+            "extra": "4609 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 35,
+            "unit": "allocs/op",
+            "extra": "4609 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 3248,
+            "unit": "ns/op\t    3928 B/op\t      38 allocs/op",
+            "extra": "365562 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 3248,
+            "unit": "ns/op",
+            "extra": "365562 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 3928,
+            "unit": "B/op",
+            "extra": "365562 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 38,
+            "unit": "allocs/op",
+            "extra": "365562 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 2644,
+            "unit": "ns/op\t    1496 B/op\t      20 allocs/op",
+            "extra": "435348 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 2644,
+            "unit": "ns/op",
+            "extra": "435348 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 1496,
+            "unit": "B/op",
+            "extra": "435348 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 20,
+            "unit": "allocs/op",
+            "extra": "435348 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 5136,
+            "unit": "ns/op\t    5216 B/op\t      61 allocs/op",
+            "extra": "226863 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 5136,
+            "unit": "ns/op",
+            "extra": "226863 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 5216,
+            "unit": "B/op",
+            "extra": "226863 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 61,
+            "unit": "allocs/op",
+            "extra": "226863 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 258074,
+            "unit": "ns/op\t    2960 B/op\t      40 allocs/op",
+            "extra": "4652 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 258074,
+            "unit": "ns/op",
+            "extra": "4652 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 2960,
+            "unit": "B/op",
+            "extra": "4652 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 40,
+            "unit": "allocs/op",
+            "extra": "4652 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 385218,
+            "unit": "ns/op\t    7680 B/op\t      70 allocs/op",
+            "extra": "3103 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 385218,
+            "unit": "ns/op",
+            "extra": "3103 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 7680,
+            "unit": "B/op",
+            "extra": "3103 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 70,
+            "unit": "allocs/op",
+            "extra": "3103 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 1244433,
+            "unit": "ns/op\t    2136 B/op\t      28 allocs/op",
+            "extra": "966 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 1244433,
+            "unit": "ns/op",
+            "extra": "966 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 2136,
+            "unit": "B/op",
+            "extra": "966 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 28,
+            "unit": "allocs/op",
+            "extra": "966 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 1249723,
+            "unit": "ns/op\t    2144 B/op\t      29 allocs/op",
+            "extra": "958 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 1249723,
+            "unit": "ns/op",
+            "extra": "958 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 2144,
+            "unit": "B/op",
+            "extra": "958 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 29,
+            "unit": "allocs/op",
+            "extra": "958 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 386275,
+            "unit": "ns/op\t    8240 B/op\t      78 allocs/op",
+            "extra": "3100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 386275,
+            "unit": "ns/op",
+            "extra": "3100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 8240,
+            "unit": "B/op",
+            "extra": "3100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 78,
+            "unit": "allocs/op",
+            "extra": "3100 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 1245546,
+            "unit": "ns/op\t    1600 B/op\t      21 allocs/op",
+            "extra": "963 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 1245546,
+            "unit": "ns/op",
+            "extra": "963 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 1600,
+            "unit": "B/op",
+            "extra": "963 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 21,
+            "unit": "allocs/op",
+            "extra": "963 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p521)",
+            "value": 1164289,
+            "unit": "ns/op\t    2368 B/op\t      30 allocs/op",
+            "extra": "1030 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p521) - ns/op",
+            "value": 1164289,
+            "unit": "ns/op",
+            "extra": "1030 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p521) - B/op",
+            "value": 2368,
+            "unit": "B/op",
+            "extra": "1030 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/p521) - allocs/op",
+            "value": 30,
+            "unit": "allocs/op",
+            "extra": "1030 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 38901067,
+            "unit": "ns/op\t  532803 B/op\t    4944 allocs/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 38901067,
+            "unit": "ns/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 532803,
+            "unit": "B/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 4944,
+            "unit": "allocs/op",
+            "extra": "66 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 2e-7,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 2e-7,
+            "unit": "ns/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 1881,
+            "unit": "ns/op\t    1896 B/op\t      33 allocs/op",
+            "extra": "610747 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 1881,
+            "unit": "ns/op",
+            "extra": "610747 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 1896,
+            "unit": "B/op",
+            "extra": "610747 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 33,
+            "unit": "allocs/op",
+            "extra": "610747 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 738.8,
+            "unit": "ns/op\t     640 B/op\t       7 allocs/op",
+            "extra": "1614168 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 738.8,
+            "unit": "ns/op",
+            "extra": "1614168 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 640,
+            "unit": "B/op",
+            "extra": "1614168 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 7,
+            "unit": "allocs/op",
+            "extra": "1614168 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 12516,
+            "unit": "ns/op\t   12760 B/op\t     109 allocs/op",
+            "extra": "96253 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 12516,
+            "unit": "ns/op",
+            "extra": "96253 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 12760,
+            "unit": "B/op",
+            "extra": "96253 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 109,
+            "unit": "allocs/op",
+            "extra": "96253 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 113133,
+            "unit": "ns/op\t   15328 B/op\t     103 allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 113133,
+            "unit": "ns/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 15328,
+            "unit": "B/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 103,
+            "unit": "allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 2953,
+            "unit": "ns/op\t    4664 B/op\t      43 allocs/op",
+            "extra": "395049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 2953,
+            "unit": "ns/op",
+            "extra": "395049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 4664,
+            "unit": "B/op",
+            "extra": "395049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 43,
+            "unit": "allocs/op",
+            "extra": "395049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 2127,
+            "unit": "ns/op\t    1552 B/op\t      12 allocs/op",
+            "extra": "534801 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 2127,
+            "unit": "ns/op",
+            "extra": "534801 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 1552,
+            "unit": "B/op",
+            "extra": "534801 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "534801 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 15255,
+            "unit": "ns/op\t   19984 B/op\t     123 allocs/op",
+            "extra": "79302 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 15255,
+            "unit": "ns/op",
+            "extra": "79302 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 19984,
+            "unit": "B/op",
+            "extra": "79302 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 123,
+            "unit": "allocs/op",
+            "extra": "79302 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 117756,
+            "unit": "ns/op\t   18512 B/op\t     108 allocs/op",
+            "extra": "9943 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 117756,
+            "unit": "ns/op",
+            "extra": "9943 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 18512,
+            "unit": "B/op",
+            "extra": "9943 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 108,
+            "unit": "allocs/op",
+            "extra": "9943 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 704382,
+            "unit": "ns/op\t     760 B/op\t       6 allocs/op",
+            "extra": "1710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 704382,
+            "unit": "ns/op",
+            "extra": "1710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 760,
+            "unit": "B/op",
+            "extra": "1710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 6,
+            "unit": "allocs/op",
+            "extra": "1710 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 24478,
+            "unit": "ns/op\t    1624 B/op\t      13 allocs/op",
+            "extra": "48980 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 24478,
+            "unit": "ns/op",
+            "extra": "48980 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 1624,
+            "unit": "B/op",
+            "extra": "48980 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite2048/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "48980 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 146146905,
+            "unit": "ns/op\t 1385294 B/op\t    7986 allocs/op",
+            "extra": "21 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 146146905,
+            "unit": "ns/op",
+            "extra": "21 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 1385294,
+            "unit": "B/op",
+            "extra": "21 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 7986,
+            "unit": "allocs/op",
+            "extra": "21 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 3e-7,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 3e-7,
+            "unit": "ns/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 2041,
+            "unit": "ns/op\t    2280 B/op\t      33 allocs/op",
+            "extra": "537526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 2041,
+            "unit": "ns/op",
+            "extra": "537526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 2280,
+            "unit": "B/op",
+            "extra": "537526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 33,
+            "unit": "allocs/op",
+            "extra": "537526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 776.9,
+            "unit": "ns/op\t     768 B/op\t       7 allocs/op",
+            "extra": "1542776 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 776.9,
+            "unit": "ns/op",
+            "extra": "1542776 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 768,
+            "unit": "B/op",
+            "extra": "1542776 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 7,
+            "unit": "allocs/op",
+            "extra": "1542776 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 16194,
+            "unit": "ns/op\t   19280 B/op\t     114 allocs/op",
+            "extra": "74450 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 16194,
+            "unit": "ns/op",
+            "extra": "74450 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 19280,
+            "unit": "B/op",
+            "extra": "74450 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 114,
+            "unit": "allocs/op",
+            "extra": "74450 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 251534,
+            "unit": "ns/op\t   44880 B/op\t     158 allocs/op",
+            "extra": "4665 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 251534,
+            "unit": "ns/op",
+            "extra": "4665 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 44880,
+            "unit": "B/op",
+            "extra": "4665 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 158,
+            "unit": "allocs/op",
+            "extra": "4665 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 3479,
+            "unit": "ns/op\t    6232 B/op\t      44 allocs/op",
+            "extra": "334570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 3479,
+            "unit": "ns/op",
+            "extra": "334570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 6232,
+            "unit": "B/op",
+            "extra": "334570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 44,
+            "unit": "allocs/op",
+            "extra": "334570 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 2632,
+            "unit": "ns/op\t    1968 B/op\t      12 allocs/op",
+            "extra": "447021 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 2632,
+            "unit": "ns/op",
+            "extra": "447021 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 1968,
+            "unit": "B/op",
+            "extra": "447021 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "447021 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 20599,
+            "unit": "ns/op\t   31440 B/op\t     127 allocs/op",
+            "extra": "58273 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 20599,
+            "unit": "ns/op",
+            "extra": "58273 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 31440,
+            "unit": "B/op",
+            "extra": "58273 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 127,
+            "unit": "allocs/op",
+            "extra": "58273 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 258468,
+            "unit": "ns/op\t   49696 B/op\t     163 allocs/op",
+            "extra": "4544 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 258468,
+            "unit": "ns/op",
+            "extra": "4544 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 49696,
+            "unit": "B/op",
+            "extra": "4544 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 163,
+            "unit": "allocs/op",
+            "extra": "4544 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 2175882,
+            "unit": "ns/op\t   28776 B/op\t      57 allocs/op",
+            "extra": "549 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 2175882,
+            "unit": "ns/op",
+            "extra": "549 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 28776,
+            "unit": "B/op",
+            "extra": "549 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 57,
+            "unit": "allocs/op",
+            "extra": "549 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 119073,
+            "unit": "ns/op\t   44360 B/op\t      97 allocs/op",
+            "extra": "9248 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 119073,
+            "unit": "ns/op",
+            "extra": "9248 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 44360,
+            "unit": "B/op",
+            "extra": "9248 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite3072/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 97,
+            "unit": "allocs/op",
+            "extra": "9248 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 364697086,
+            "unit": "ns/op\t 2059988 B/op\t    9435 allocs/op",
+            "extra": "4 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 364697086,
+            "unit": "ns/op",
+            "extra": "4 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 2059988,
+            "unit": "B/op",
+            "extra": "4 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 9435,
+            "unit": "allocs/op",
+            "extra": "4 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 1e-7,
+            "unit": "ns/op\t       0 B/op\t       0 allocs/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 1e-7,
+            "unit": "ns/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 0,
+            "unit": "B/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Bytes (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 0,
+            "unit": "allocs/op",
+            "extra": "1000000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 2177,
+            "unit": "ns/op\t    2696 B/op\t      33 allocs/op",
+            "extra": "544898 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 2177,
+            "unit": "ns/op",
+            "extra": "544898 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 2696,
+            "unit": "B/op",
+            "extra": "544898 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 33,
+            "unit": "allocs/op",
+            "extra": "544898 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 803.5,
+            "unit": "ns/op\t     896 B/op\t       7 allocs/op",
+            "extra": "1501026 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 803.5,
+            "unit": "ns/op",
+            "extra": "1501026 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 896,
+            "unit": "B/op",
+            "extra": "1501026 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 7,
+            "unit": "allocs/op",
+            "extra": "1501026 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 19739,
+            "unit": "ns/op\t   25232 B/op\t     114 allocs/op",
+            "extra": "60904 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 19739,
+            "unit": "ns/op",
+            "extra": "60904 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 25232,
+            "unit": "B/op",
+            "extra": "60904 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 114,
+            "unit": "allocs/op",
+            "extra": "60904 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 424094,
+            "unit": "ns/op\t   62912 B/op\t     166 allocs/op",
+            "extra": "2804 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 424094,
+            "unit": "ns/op",
+            "extra": "2804 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 62912,
+            "unit": "B/op",
+            "extra": "2804 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 166,
+            "unit": "allocs/op",
+            "extra": "2804 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 3758,
+            "unit": "ns/op\t    6904 B/op\t      44 allocs/op",
+            "extra": "310128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 3758,
+            "unit": "ns/op",
+            "extra": "310128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 6904,
+            "unit": "B/op",
+            "extra": "310128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 44,
+            "unit": "allocs/op",
+            "extra": "310128 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 3099,
+            "unit": "ns/op\t    2480 B/op\t      12 allocs/op",
+            "extra": "379419 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 3099,
+            "unit": "ns/op",
+            "extra": "379419 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 2480,
+            "unit": "B/op",
+            "extra": "379419 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "379419 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 24461,
+            "unit": "ns/op\t   38048 B/op\t     123 allocs/op",
+            "extra": "48590 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 24461,
+            "unit": "ns/op",
+            "extra": "48590 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 38048,
+            "unit": "B/op",
+            "extra": "48590 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 123,
+            "unit": "allocs/op",
+            "extra": "48590 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 431781,
+            "unit": "ns/op\t   68928 B/op\t     169 allocs/op",
+            "extra": "2739 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 431781,
+            "unit": "ns/op",
+            "extra": "2739 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 68928,
+            "unit": "B/op",
+            "extra": "2739 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 169,
+            "unit": "allocs/op",
+            "extra": "2739 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 4868204,
+            "unit": "ns/op\t   38264 B/op\t      57 allocs/op",
+            "extra": "246 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 4868204,
+            "unit": "ns/op",
+            "extra": "246 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 38264,
+            "unit": "B/op",
+            "extra": "246 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 57,
+            "unit": "allocs/op",
+            "extra": "246 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa)",
+            "value": 196890,
+            "unit": "ns/op\t   62936 B/op\t     105 allocs/op",
+            "extra": "5871 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - ns/op",
+            "value": 196890,
+            "unit": "ns/op",
+            "extra": "5871 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - B/op",
+            "value": 62936,
+            "unit": "B/op",
+            "extra": "5871 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite4096/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/rsa) - allocs/op",
+            "value": 105,
+            "unit": "allocs/op",
+            "extra": "5871 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 30904,
+            "unit": "ns/op\t     160 B/op\t       5 allocs/op",
+            "extra": "38745 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 30904,
+            "unit": "ns/op",
+            "extra": "38745 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 160,
+            "unit": "B/op",
+            "extra": "38745 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "38745 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 24.09,
+            "unit": "ns/op\t      48 B/op\t       1 allocs/op",
+            "extra": "50945586 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 24.09,
+            "unit": "ns/op",
+            "extra": "50945586 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 48,
+            "unit": "B/op",
+            "extra": "50945586 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "50945586 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 11278,
+            "unit": "ns/op\t      88 B/op\t       2 allocs/op",
+            "extra": "105817 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 11278,
+            "unit": "ns/op",
+            "extra": "105817 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 88,
+            "unit": "B/op",
+            "extra": "105817 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "105817 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 17.25,
+            "unit": "ns/op\t      32 B/op\t       1 allocs/op",
+            "extra": "65307962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 17.25,
+            "unit": "ns/op",
+            "extra": "65307962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 32,
+            "unit": "B/op",
+            "extra": "65307962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "65307962 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 27.64,
+            "unit": "ns/op\t      40 B/op\t       2 allocs/op",
+            "extra": "43286947 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 27.64,
+            "unit": "ns/op",
+            "extra": "43286947 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 40,
+            "unit": "B/op",
+            "extra": "43286947 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 2,
+            "unit": "allocs/op",
+            "extra": "43286947 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 1171,
+            "unit": "ns/op\t     912 B/op\t      23 allocs/op",
+            "extra": "972526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 1171,
+            "unit": "ns/op",
+            "extra": "972526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 912,
+            "unit": "B/op",
+            "extra": "972526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 23,
+            "unit": "allocs/op",
+            "extra": "972526 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 740.7,
+            "unit": "ns/op\t     352 B/op\t       6 allocs/op",
+            "extra": "1620900 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 740.7,
+            "unit": "ns/op",
+            "extra": "1620900 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 352,
+            "unit": "B/op",
+            "extra": "1620900 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 6,
+            "unit": "allocs/op",
+            "extra": "1620900 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 33387,
+            "unit": "ns/op\t    1944 B/op\t      47 allocs/op",
+            "extra": "35809 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 33387,
+            "unit": "ns/op",
+            "extra": "35809 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 1944,
+            "unit": "B/op",
+            "extra": "35809 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 47,
+            "unit": "allocs/op",
+            "extra": "35809 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 1235,
+            "unit": "ns/op\t     576 B/op\t      13 allocs/op",
+            "extra": "908367 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 1235,
+            "unit": "ns/op",
+            "extra": "908367 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 576,
+            "unit": "B/op",
+            "extra": "908367 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 13,
+            "unit": "allocs/op",
+            "extra": "908367 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 1857,
+            "unit": "ns/op\t    2864 B/op\t      32 allocs/op",
+            "extra": "631108 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 1857,
+            "unit": "ns/op",
+            "extra": "631108 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 2864,
+            "unit": "B/op",
+            "extra": "631108 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 32,
+            "unit": "allocs/op",
+            "extra": "631108 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 1389,
+            "unit": "ns/op\t     736 B/op\t      11 allocs/op",
+            "extra": "821995 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 1389,
+            "unit": "ns/op",
+            "extra": "821995 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 736,
+            "unit": "B/op",
+            "extra": "821995 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "821995 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 34243,
+            "unit": "ns/op\t    3976 B/op\t      56 allocs/op",
+            "extra": "34974 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 34243,
+            "unit": "ns/op",
+            "extra": "34974 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 3976,
+            "unit": "B/op",
+            "extra": "34974 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 56,
+            "unit": "allocs/op",
+            "extra": "34974 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 2099,
+            "unit": "ns/op\t    1072 B/op\t      18 allocs/op",
+            "extra": "551049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 2099,
+            "unit": "ns/op",
+            "extra": "551049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 1072,
+            "unit": "B/op",
+            "extra": "551049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 18,
+            "unit": "allocs/op",
+            "extra": "551049 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 34681,
+            "unit": "ns/op\t    1824 B/op\t      33 allocs/op",
+            "extra": "34580 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 34681,
+            "unit": "ns/op",
+            "extra": "34580 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 1824,
+            "unit": "B/op",
+            "extra": "34580 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 33,
+            "unit": "allocs/op",
+            "extra": "34580 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 118853,
+            "unit": "ns/op\t     816 B/op\t      16 allocs/op",
+            "extra": "9781 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 118853,
+            "unit": "ns/op",
+            "extra": "9781 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 816,
+            "unit": "B/op",
+            "extra": "9781 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_Bytes_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 16,
+            "unit": "allocs/op",
+            "extra": "9781 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 120159,
+            "unit": "ns/op\t     824 B/op\t      17 allocs/op",
+            "extra": "9505 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 120159,
+            "unit": "ns/op",
+            "extra": "9505 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 824,
+            "unit": "B/op",
+            "extra": "9505 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_varsig_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 17,
+            "unit": "allocs/op",
+            "extra": "9505 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 34531,
+            "unit": "ns/op\t    1840 B/op\t      33 allocs/op",
+            "extra": "34717 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 34531,
+            "unit": "ns/op",
+            "extra": "34717 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 1840,
+            "unit": "B/op",
+            "extra": "34717 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Sign_to_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 33,
+            "unit": "allocs/op",
+            "extra": "34717 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 120386,
+            "unit": "ns/op\t     880 B/op\t      17 allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 120386,
+            "unit": "ns/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 880,
+            "unit": "B/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Signatures/Verify_from_ASN.1_signature (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 17,
+            "unit": "allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/secp256k1)",
+            "value": 104892,
+            "unit": "ns/op\t      32 B/op\t       1 allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/secp256k1) - ns/op",
+            "value": 104892,
+            "unit": "ns/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/secp256k1) - B/op",
+            "value": 32,
+            "unit": "B/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/secp256k1) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "10000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 33461,
+            "unit": "ns/op\t     240 B/op\t       7 allocs/op",
+            "extra": "35846 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 33461,
+            "unit": "ns/op",
+            "extra": "35846 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 240,
+            "unit": "B/op",
+            "extra": "35846 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/GenerateKeyPair (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 7,
+            "unit": "allocs/op",
+            "extra": "35846 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 33.34,
+            "unit": "ns/op\t     144 B/op\t       1 allocs/op",
+            "extra": "36306546 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 33.34,
+            "unit": "ns/op",
+            "extra": "36306546 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 144,
+            "unit": "B/op",
+            "extra": "36306546 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubToBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "36306546 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 42.2,
+            "unit": "ns/op\t     104 B/op\t       3 allocs/op",
+            "extra": "27881078 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 42.2,
+            "unit": "ns/op",
+            "extra": "27881078 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 104,
+            "unit": "B/op",
+            "extra": "27881078 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PubFromBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 3,
+            "unit": "allocs/op",
+            "extra": "27881078 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 19.83,
+            "unit": "ns/op\t      80 B/op\t       1 allocs/op",
+            "extra": "64263878 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 19.83,
+            "unit": "ns/op",
+            "extra": "64263878 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 80,
+            "unit": "B/op",
+            "extra": "64263878 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivToBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "64263878 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 33201,
+            "unit": "ns/op\t     200 B/op\t       5 allocs/op",
+            "extra": "36055 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 33201,
+            "unit": "ns/op",
+            "extra": "36055 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 200,
+            "unit": "B/op",
+            "extra": "36055 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Bytes/PrivFromBytes (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 5,
+            "unit": "allocs/op",
+            "extra": "36055 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 941.3,
+            "unit": "ns/op\t     776 B/op\t      17 allocs/op",
+            "extra": "1243375 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 941.3,
+            "unit": "ns/op",
+            "extra": "1243375 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 776,
+            "unit": "B/op",
+            "extra": "1243375 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubToDER (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 17,
+            "unit": "allocs/op",
+            "extra": "1243375 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 564.3,
+            "unit": "ns/op\t     320 B/op\t       6 allocs/op",
+            "extra": "2131606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 564.3,
+            "unit": "ns/op",
+            "extra": "2131606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 320,
+            "unit": "B/op",
+            "extra": "2131606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PubFromDER (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 6,
+            "unit": "allocs/op",
+            "extra": "2131606 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 1192,
+            "unit": "ns/op\t     960 B/op\t      24 allocs/op",
+            "extra": "951060 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 1192,
+            "unit": "ns/op",
+            "extra": "951060 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 960,
+            "unit": "B/op",
+            "extra": "951060 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivToDER (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 24,
+            "unit": "allocs/op",
+            "extra": "951060 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 34110,
+            "unit": "ns/op\t     512 B/op\t      12 allocs/op",
+            "extra": "35187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 34110,
+            "unit": "ns/op",
+            "extra": "35187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 512,
+            "unit": "B/op",
+            "extra": "35187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/DER/PrivFromDER (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 12,
+            "unit": "allocs/op",
+            "extra": "35187 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 1426,
+            "unit": "ns/op\t    2424 B/op\t      25 allocs/op",
+            "extra": "810472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 1426,
+            "unit": "ns/op",
+            "extra": "810472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 2424,
+            "unit": "B/op",
+            "extra": "810472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubToPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 25,
+            "unit": "allocs/op",
+            "extra": "810472 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 1025,
+            "unit": "ns/op\t     608 B/op\t      11 allocs/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 1025,
+            "unit": "ns/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 608,
+            "unit": "B/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PubFromPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 11,
+            "unit": "allocs/op",
+            "extra": "1000000 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 1692,
+            "unit": "ns/op\t    2624 B/op\t      32 allocs/op",
+            "extra": "684764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 1692,
+            "unit": "ns/op",
+            "extra": "684764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 2624,
+            "unit": "B/op",
+            "extra": "684764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivToPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 32,
+            "unit": "allocs/op",
+            "extra": "684764 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 34622,
+            "unit": "ns/op\t     800 B/op\t      17 allocs/op",
+            "extra": "34628 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 34622,
+            "unit": "ns/op",
+            "extra": "34628 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 800,
+            "unit": "B/op",
+            "extra": "34628 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/PEM/PrivFromPEM (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 17,
+            "unit": "allocs/op",
+            "extra": "34628 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/x25519)",
+            "value": 33083,
+            "unit": "ns/op\t      32 B/op\t       1 allocs/op",
+            "extra": "36292 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/x25519) - ns/op",
+            "value": 33083,
+            "unit": "ns/op",
+            "extra": "36292 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/x25519) - B/op",
+            "value": 32,
+            "unit": "B/op",
+            "extra": "36292 times\n4 procs"
+          },
+          {
+            "name": "BenchmarkSuite/Key_exchange/KeyExchange (github.com/ucan-wg/go-did-it/crypto/x25519) - allocs/op",
+            "value": 1,
+            "unit": "allocs/op",
+            "extra": "36292 times\n4 procs"
           }
         ]
       }
