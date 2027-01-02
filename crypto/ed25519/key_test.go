@@ -65,3 +65,45 @@ func TestWycheproofVerifyBytes(t *testing.T) {
 		})
 	}
 }
+
+func TestPrivateKeyFromBytesMismatch(t *testing.T) {
+	pub, _, err := GenerateKeyPair()
+	require.NoError(t, err)
+	_, priv, err := GenerateKeyPair()
+	require.NoError(t, err)
+
+	_, err = PrivateKeyFromBytes(append(priv.Seed(), pub.ToBytes()...))
+	require.ErrorContains(t, err, "public key mismatch")
+}
+
+func TestDecodeJwkPrivatePublicKey(t *testing.T) {
+	other, _, err := GenerateKeyPair()
+	require.NoError(t, err)
+	pub, priv, err := GenerateKeyPair()
+	require.NoError(t, err)
+	decode := KeyType().DecodeJwkPrivate
+
+	got, err := decode(map[string][]byte{"d": priv.Seed(), "x": pub.ToBytes()})
+	require.NoError(t, err)
+	require.True(t, priv.Equal(got))
+
+	// a missing "x" is tolerated
+	got, err = decode(map[string][]byte{"d": priv.Seed()})
+	require.NoError(t, err)
+	require.True(t, priv.Equal(got))
+
+	_, err = decode(map[string][]byte{"d": priv.Seed(), "x": other.ToBytes()})
+	require.ErrorContains(t, err, "public key mismatch")
+}
+
+// The imported key must not share memory with the input.
+func TestPublicKeyFromX509DERCopy(t *testing.T) {
+	pub, _, err := GenerateKeyPair()
+	require.NoError(t, err)
+
+	der := pub.ToX509DER()
+	imported, err := PublicKeyFromX509DER(der)
+	require.NoError(t, err)
+	clear(der)
+	require.True(t, pub.Equal(imported))
+}

@@ -26,13 +26,17 @@ type PrivateKey struct {
 
 // PrivateKeyFromBytes converts a serialized private key to a PrivateKey.
 // This compact serialization format is the raw key material, without metadata or structure.
-// It returns an error if the slice is not the right size.
+// It returns an error if the slice is not the right size, or if its public half doesn't match its seed.
 func PrivateKeyFromBytes(b []byte) (PrivateKey, error) {
 	if len(b) != PrivateKeyBytesSize {
 		return PrivateKey{}, fmt.Errorf("invalid ed25519 private key size")
 	}
-	// make a copy
-	return PrivateKey{k: append([]byte{}, b...)}, nil
+	// Signing trusts the public half. Verify that the private and public part are matching.
+	k := ed25519.NewKeyFromSeed(b[:ed25519.SeedSize])
+	if !k.Equal(ed25519.PrivateKey(b)) {
+		return PrivateKey{}, fmt.Errorf("invalid ed25519 private key: public key mismatch")
+	}
+	return PrivateKey{k: k}, nil
 }
 
 func PrivateKeyFromSeed(seed []byte) (PrivateKey, error) {
